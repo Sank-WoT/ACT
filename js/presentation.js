@@ -14083,13 +14083,91 @@
       },
       rel: {
         title: 'Реле',
-        html: '<p><strong>Поляризованное реле</strong>: обмотка от <strong>Uсети</strong>, контакты 1–2–3 работают как ключ.</p><p>В однополупериодной схеме пропускают выбранную половину периода.</p>'
+        html: '<p><strong>Поляризованное реле</strong>: обмотка от <strong>Uсети</strong> перекидывает контакт каждый полупериод.</p><p>Плюс: замкнуты 1–2, кусок Uвх идёт на Y. Минус: контакт на 3, выход отрезан.</p>'
       },
       out: {
         title: 'Y → Z',
         html: '<p><strong>Y(t) = Uвых</strong> — пульсирующее напряжение после ключа.</p><p>Фильтр <strong>RфCф</strong> выделяет медленный аналог <strong>Z(t)</strong>.</p>'
       }
     }, 'am');
+
+    const relaySlide = document.querySelector('.slide-upe-relay-demod-interactive');
+    if (relaySlide) {
+      const arm = document.getElementById('upeRelArm');
+      const c2 = document.getElementById('upeRelC2');
+      const c3 = document.getElementById('upeRelC3');
+      const n2 = document.getElementById('upeRelN2');
+      const n3 = document.getElementById('upeRelN3');
+      const outA = document.getElementById('upeRelOutA');
+      const outB = document.getElementById('upeRelOutB');
+      const mains = document.getElementById('upeRelMains');
+      const live = document.getElementById('upeRelLive');
+      const playBtn = document.getElementById('upeRelPlay');
+      let half = 'plus';
+      let timer = null;
+
+      const paintHalf = (next) => {
+        half = next;
+        const plus = half === 'plus';
+        if (arm) arm.setAttribute('d', plus ? 'M340 95 L286 73' : 'M340 95 L394 73');
+        if (c2) {
+          c2.setAttribute('fill', plus ? '#1d4ed8' : '#fff');
+          c2.setAttribute('stroke', plus ? '#111827' : '#94a3b8');
+        }
+        if (c3) {
+          c3.setAttribute('fill', plus ? '#fff' : '#1d4ed8');
+          c3.setAttribute('stroke', plus ? '#94a3b8' : '#111827');
+        }
+        if (n2) n2.style.fill = plus ? '#1d4ed8' : '#94a3b8';
+        if (n3) n3.style.fill = plus ? '#94a3b8' : '#1d4ed8';
+        [outA, outB].forEach((line) => {
+          if (!line) return;
+          line.setAttribute('stroke', plus ? '#166534' : '#cbd5e1');
+          line.setAttribute('stroke-width', plus ? '2.4' : '2');
+        });
+        if (mains) mains.textContent = plus ? 'Uсети · плюс' : 'Uсети · минус';
+        if (live) {
+          live.textContent = plus
+            ? 'плюс сети: контакт 1–2 замкнут, кусок Uвх идёт на Y'
+            : 'минус сети: контакт ушёл на 3, на Y ничего не проходит';
+        }
+        relaySlide.querySelectorAll('.em-upe-relay-demod-step').forEach((b) => {
+          b.classList.toggle('active', b.dataset.half === half);
+        });
+      };
+
+      const stopTick = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        if (playBtn) playBtn.textContent = 'Такт';
+      };
+
+      relaySlide.addEventListener('click', (e) => {
+        const step = e.target.closest('.em-upe-relay-demod-step');
+        if (step?.dataset.half) {
+          e.stopPropagation();
+          stopTick();
+          paintHalf(step.dataset.half);
+        }
+      });
+      playBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (timer) {
+          stopTick();
+          return;
+        }
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) {
+          paintHalf(half === 'plus' ? 'minus' : 'plus');
+          return;
+        }
+        playBtn.textContent = 'Стоп';
+        timer = setInterval(() => paintHalf(half === 'plus' ? 'minus' : 'plus'), 900);
+      });
+      paintHalf('plus');
+    }
 
     const pathFromFn = (x0, x1, yBase, amp, fn, steps) => {
       const n = steps || 400;
@@ -14168,23 +14246,23 @@
       const panelInfo = {
         am: {
           title: 'АМ',
-          html: '<p><strong>Амплитудная модуляция</strong>: информация в изменении амплитуды несущей.</p><p>Крутите <strong>глубину m</strong> — огибающая сильнее или слабее «дышит».</p>'
+          html: '<p>Меняется <strong>высота</strong> быстрой волны. Размах то больше, то меньше — в такт медленному сигналу.</p><p><span class="char-eq">U = (1 + m·sin Ωt) · sin ω₀t</span>. Крутите глубину m. Четыре кнопки собирают эту волну по шагам.</p>'
         },
         fm: {
           title: 'ЧМ',
-          html: '<p><strong>Частотная модуляция</strong>: полезный сигнал меняет мгновенную частоту несущей.</p><p>Крутите параметр — густота «зубцов» на графике меняется.</p>'
+          html: '<p>Высота та же. Меняется <strong>густота</strong> зубцов: сигнал больше — зубцы чаще, сигнал меньше — реже.</p><p>Ползунок β — насколько сильно частота гуляет.</p>'
         },
         pm: {
           title: 'ФМ',
-          html: '<p><strong>Фазовая модуляция</strong>: сдвигается фаза высокочастотного колебания.</p><p>На графике видно «сжатие» и «растяжение» участков синусоиды.</p>'
+          html: '<p>Высота и средняя частота те же. Сдвигается <strong>фаза</strong>: куски синуса то сжимаются, то растягиваются.</p><p><span class="char-eq">φ(t) = φ₀ + m·sin Ωt</span>.</p>'
         },
         pam: {
           title: 'АИМ',
-          html: '<p><strong>Амплитудно-импульсная модуляция</strong>: амплитуда импульсов несёт информацию.</p><p>Параметр задаёт высоту импульсов при фиксированной частоте следования.</p>'
+          html: '<p>Короткие импульсы идут с одним и тем же шагом. Информацию несёт их <strong>высота</strong>.</p><p>Ползунок поднимает и опускает импульсы.</p>'
         },
         pwm: {
           title: 'ШИМ',
-          html: '<p><strong>Широтно-импульсная модуляция</strong>: постоянная амплитуда, меняется ширина импульсов.</p><p>Крутите параметр — меняется скважность.</p>'
+          html: '<p>Высота импульсов одна и та же. Меняется <strong>ширина</strong>: какую долю периода импульс открыт.</p><p>Ползунок — эта доля, скважность.</p>'
         }
       };
 
@@ -14208,20 +14286,20 @@
           const x = (t) => Math.sin(2 * Math.PI * 2 * t);
           if (amStep === 'car') {
             fn = car;
-            cap = 'несущая sin ω₀t';
-            liveTxt = 'шаг 1: чистая несущая';
+            cap = 'смотрите: ровная быстрая волна';
+            liveTxt = 'шаг 1 · чистая несущая, размах постоянный';
           } else if (amStep === 'x') {
             fn = x;
-            cap = 'полезный X(t) = sin Ωt';
-            liveTxt = 'шаг 2: медленный модулирующий сигнал';
+            cap = 'смотрите: медленный полезный сигнал';
+            liveTxt = 'шаг 2 · X(t) = sin Ωt · им потом меняют несущую';
           } else if (amStep === 'mul') {
             fn = (t) => (1 + m * x(t)) * 0.55;
-            cap = 'огибающая (1 + m·sin Ωt)';
-            liveTxt = 'шаг 3: огибающая перед умножением на несущую';
+            cap = 'смотрите: размах то больше, то меньше';
+            liveTxt = 'шаг 3 · огибающая (1 + m·sin Ωt)';
           } else {
             fn = (t) => (1 + m * Math.sin(2 * Math.PI * 2 * t)) * Math.sin(2 * Math.PI * 24 * t);
-            cap = 'несущая · амплитуда меняется';
-            liveTxt = `АМ: U = (1 + m·sin Ωt) · sin ω₀t · m = ${m.toFixed(2)}`;
+            cap = 'смотрите на высоту: она дышит';
+            liveTxt = `U = (1 + m·sin Ωt) · sin ω₀t,  m = ${m.toFixed(2)}`;
             if (env) {
               env.setAttribute('d', pathFromFn(50, 520, 110, 52, (t) => 1 + m * Math.sin(2 * Math.PI * 2 * t), 160));
               env.setAttribute('opacity', '1');
@@ -14236,30 +14314,30 @@
           amStep = 'out';
           if (kind === 'fm') {
             if (paramName) paramName.textContent = 'индекс β';
-            fn = (t) => Math.sin(2 * Math.PI * (18 + 14 * m) * t + 4 * m * Math.sin(2 * Math.PI * 2 * t));
-            cap = 'ЧМ: частота «гуляет»';
-            liveTxt = `ЧМ: мгновенная частота зависит от sin Ωt · β = ${m.toFixed(2)}`;
+            fn = (t) => Math.sin(2 * Math.PI * (16 + 8 * m) * t + 10 * m * Math.sin(2 * Math.PI * 2 * t));
+            cap = 'смотрите на густоту: зубцы то чаще, то реже';
+            liveTxt = `ЧМ · высота та же, частота гуляет · β = ${m.toFixed(2)}`;
           } else if (kind === 'pm') {
             if (paramName) paramName.textContent = 'индекс φ';
-            fn = (t) => Math.sin(2 * Math.PI * 22 * t + m * 2.8 * Math.sin(2 * Math.PI * 2 * t));
-            cap = 'ФМ: фаза сдвигается';
-            liveTxt = `ФМ: φ(t) = φ₀ + m·sin Ωt · m = ${m.toFixed(2)}`;
+            fn = (t) => Math.sin(2 * Math.PI * 18 * t + m * 5 * Math.sin(2 * Math.PI * 2 * t));
+            cap = 'смотрите: куски синуса то сжаты, то растянуты';
+            liveTxt = `φ(t) = φ₀ + m·sin Ωt,  m = ${m.toFixed(2)}`;
           } else if (kind === 'pam') {
             if (paramName) paramName.textContent = 'амплитуда';
             fn = (t) => {
               const ph = (t * 16) % 1;
               return ph < 0.35 ? m * Math.sin(2 * Math.PI * 24 * t) : 0;
             };
-            cap = 'АИМ: высота импульсов';
-            liveTxt = `АИМ: амплитуда импульсов ∝ ${m.toFixed(2)}`;
+            cap = 'смотрите на высоту импульсов, шаг один и тот же';
+            liveTxt = `АИМ · высоту задаёт ползунок · ${m.toFixed(2)}`;
           } else if (kind === 'pwm') {
             if (paramName) paramName.textContent = 'скважность';
             fn = (t) => {
               const ph = (t * 14) % 1;
               return ph < m ? 1 : -1;
             };
-            cap = 'ШИМ: ширина импульсов';
-            liveTxt = `ШИМ: импульс «открыт» ${Math.round(m * 100)}% периода`;
+            cap = 'смотрите на ширину: высота импульсов одна';
+            liveTxt = `ШИМ · импульс открыт ${Math.round(m * 100)}% периода`;
           }
         }
 
@@ -14318,15 +14396,14 @@
       const X1 = 620;
       const W = X1 - X0;
       const m = 0.55;
-      const fGrid = 3;
-      const fCar = 14;
+      const fCar = 8;
       const fMod = 1;
       let sigPhase = 0;
 
       const info = {
         sync: {
           title: 'Всё сразу',
-          html: '<p><strong>Uвх</strong> — АМ. <strong>Uвых</strong> — куски после ключа. <strong>Z(t)</strong> — сглаженный аналог, который идёт дальше.</p>',
+          html: '<p><strong>Uвх</strong> — АМ той же частоты, что Uсети. Ключ пропускает одну половину периода: <strong>Uвых</strong> — эти горбы.</p><p><strong>Z(t)</strong> повторяет их высоту. Горбы выше нуля — и Z выше нуля.</p>',
           view: 'sync'
         },
         inv: {
@@ -14346,9 +14423,11 @@
         }
       };
 
-      const gridOpen = (t) => Math.sin(2 * Math.PI * fGrid * t) > 0;
-      const env = (t) => 1 + m * Math.sin(2 * Math.PI * fMod * t + sigPhase);
-      const amIn = (t) => env(t) * Math.sin(2 * Math.PI * fCar * t);
+      const env = (t) => 1 + m * Math.sin(2 * Math.PI * fMod * t);
+      const amIn = (t) => env(t) * Math.sin(2 * Math.PI * fCar * t + sigPhase);
+      const gridOpen = (t) => Math.sin(2 * Math.PI * fCar * t) > 0;
+      const wrap = (t) => ((t % 1) + 1) % 1;
+      const passed = (t) => (gridOpen(t) ? amIn(t) : 0);
 
       /** Path that lifts the pen when gate is closed — clear RF packets, no zero-line clutter. */
       const gatedPath = (yBase, amp, fn, steps) => {
@@ -14371,7 +14450,7 @@
 
       const paintFchv = () => {
         if (elNet) {
-          elNet.setAttribute('d', pathFromFn(X0, X1, 48, 22, (t) => Math.sin(2 * Math.PI * fGrid * t), 240));
+          elNet.setAttribute('d', pathFromFn(X0, X1, 48, 16, (t) => Math.sin(2 * Math.PI * fCar * t), 360));
         }
         if (gatesG) {
           let html = '';
@@ -14395,47 +14474,43 @@
           gatesG.innerHTML = html;
         }
         if (elEnvP) {
-          elEnvP.setAttribute('d', pathFromFn(X0, X1, 128, 36, (t) => env(t), 160));
+          elEnvP.setAttribute('d', pathFromFn(X0, X1, 128, 26, (t) => env(t), 160));
         }
         if (elEnvN) {
-          elEnvN.setAttribute('d', pathFromFn(X0, X1, 128, 36, (t) => -env(t), 160));
+          elEnvN.setAttribute('d', pathFromFn(X0, X1, 128, 26, (t) => -env(t), 160));
         }
         if (elIn) {
-          elIn.setAttribute('d', pathFromFn(X0, X1, 128, 34, amIn, 420));
+          elIn.setAttribute('d', pathFromFn(X0, X1, 128, 24, amIn, 480));
         }
         if (elOut) {
-          /* Half-wave packets while relay is closed. 180° → negative packets. */
-          const outFn = sigPhase > 0.1
-            ? (t) => Math.min(0, amIn(t))
-            : (t) => Math.max(0, amIn(t));
-          elOut.setAttribute('d', gatedPath(218, 32, outFn, 480));
+          /* Contact closed on +Uсети: whatever half of Uвх is there. 180° flips that half below zero. */
+          elOut.setAttribute('d', gatedPath(218, 18, amIn, 520));
         }
 
-        const zIdealFn = (t) => (sigPhase > 0.1 ? -1 : 1) * m * Math.sin(2 * Math.PI * fMod * t);
+        const zSign = Math.cos(sigPhase);
+        const zIdealFn = (t) => zSign * env(t) / Math.PI;
         const zSmoothFn = (t) => {
-          const ideal = zIdealFn(t);
+          const n = 28;
+          const span = 1 / fCar;
           let sum = 0;
-          const k = 6;
-          for (let j = 0; j < k; j += 1) {
-            const tt = Math.min(1, t + j / (k * fCar * 3));
-            sum += gridOpen(tt) ? Math.max(0, amIn(tt)) : 0;
+          for (let j = 0; j < n; j += 1) {
+            sum += passed(wrap(t - (j / (n - 1)) * span));
           }
-          const ripple = (sum / k) * 0.05 - 0.02;
-          return ideal * 0.9 + ripple;
+          return sum / n;
         };
-        const zPath = pathFromFn(X0, X1, 308, 1, (t) => 28 * zSmoothFn(t), 280);
-        const zIdealPath = pathFromFn(X0, X1, 308, 1, (t) => 28 * zIdealFn(t), 160);
+        const zPath = pathFromFn(X0, X1, 308, 1, (t) => 100 * zSmoothFn(t), 280);
+        const zIdealPath = pathFromFn(X0, X1, 308, 1, (t) => 100 * zIdealFn(t), 160);
         if (elZ) elZ.setAttribute('d', zPath);
         if (elZIdeal) elZIdeal.setAttribute('d', zIdealPath);
         if (elZFill) {
           elZFill.setAttribute('d', `${zPath} L${X1} 308 L${X0} 308 Z`);
         }
-        if (elZBig) elZBig.setAttribute('d', pathFromFn(X0, X1, 260, 1, (t) => 40 * zSmoothFn(t), 280));
-        if (elZBigIdeal) elZBigIdeal.setAttribute('d', pathFromFn(X0, X1, 260, 1, (t) => 40 * zIdealFn(t), 160));
+        if (elZBig) elZBig.setAttribute('d', pathFromFn(X0, X1, 260, 1, (t) => 120 * zSmoothFn(t), 280));
+        if (elZBigIdeal) elZBigIdeal.setAttribute('d', pathFromFn(X0, X1, 260, 1, (t) => 120 * zIdealFn(t), 160));
         if (elCap) {
           elCap.textContent = sigPhase > 0.1
-            ? 'сдвиг 180°: Z(t) ниже нуля — другое направление рассогласования'
-            : 'Uвых — пульсации · Z(t) — полезный аналог дальше';
+            ? 'сдвиг 180°: импульсы и Z ниже нуля — другое направление'
+            : 'горбы выше нуля — Z повторяет их высоту и тоже выше нуля';
         }
       };
 
@@ -14468,69 +14543,116 @@
     bindSimple('.slide-upe-k-interactive', 'upeKPanel', {
       flt: {
         title: 'Фильтр',
-        html: '<p>После ключа <strong>Uвых</strong> пульсирует. Цепь <strong>RфCф</strong> выделяет медленную составляющую.</p><p>На выходе фильтра: постоянная <strong>Y₀</strong> и переменная <strong>Y₁(t)</strong>.</p>'
+        html: '<p>После реле приходят зелёные горбы. <strong>RфCф</strong> их сглаживает: оранжевая линия садится к пунктиру.</p><p>Пунктир — постоянная <strong>Y₀</strong>. Качание вокруг неё — остаток <strong>Y₁</strong>.</p>'
       },
       uin: {
-        title: 'Uвх',
-        html: '<p>Вход — <strong>АМ</strong> (или уже выпрямленные импульсы перед фильтром).</p><p>Быстрая «несущая» часть фильтром подавляется.</p>'
+        title: 'Горбы',
+        html: '<p>На фильтр приходит уже не вся синусоида, а одна половина после реле. Пик горба — <strong>Umax = 1</strong>.</p><p>Между горбами напряжение падает к нулю.</p>'
       },
       y: {
         title: 'Y = Y₀ + Y₁',
-        html: '<p><strong>Y₀</strong> — постоянная (полезный уровень). <strong>Y₁(t)</strong> — остаточная пульсация на частоте 2f или выше.</p><p>Чем больше RфCф, тем меньше Y₁ — но медленнее переход.</p>'
+        html: '<p><strong>Y₀</strong> — пунктир, среднее горбов. <strong>Y₁</strong> — качание оранжевой вокруг этого пунктира.</p><p>Сильнее сглаживание — Y₁ меньше. Средний уровень при этом тот же.</p>'
       },
       k: {
         title: 'K',
-        html: '<p><strong>K = Y₀/Umax = 1/π ≈ 0,318</strong> — за <strong>один период T</strong> сигнала (однополупериодное выпрямление).</p><p>Пик входа принимаем за Umax = 1 — среднее за T даёт 1/π.</p>'
+        html: '<p><strong>K = Y₀/Umax = 1/π ≈ 0,318</strong> — среднее одного горба высоты 1 за период.</p><p>Ползунок это среднее не сдвигает: он только уменьшает качание Y₁.</p>'
       }
     }, 'flt');
 
     const kSlide = document.querySelector('.slide-upe-k-interactive');
     if (kSlide) {
       const live = document.getElementById('upeKLive');
-      const elUin = document.getElementById('upeKUin');
-      const elY = document.getElementById('upeKY');
-      const paintK = (key) => {
-        const am = (t) => Math.max(0, Math.sin(2 * Math.PI * 3 * t)) * Math.sin(2 * Math.PI * 28 * t);
-        const y0 = 1 / Math.PI;
-        if (elUin) elUin.setAttribute('d', pathFromFn(50, 520, 120, 42, am, 480));
-        if (elY) {
-          elY.setAttribute('d', pathFromFn(50, 520, 145, 22, (t) => y0 + 0.08 * Math.sin(2 * Math.PI * 6 * t), 240));
+      const range = document.getElementById('upeKSmooth');
+      const valEl = document.getElementById('upeKSmoothVal');
+      const pulses = document.getElementById('upeKPulses');
+      const out = document.getElementById('upeKY');
+      const y0Line = document.getElementById('upeKY0');
+      const inG = document.getElementById('upeKInG');
+      const outG = document.getElementById('upeKOutG');
+      const y0G = document.getElementById('upeKY0G');
+      const X0 = 56;
+      const X1 = 528;
+      const yBase = 198;
+      const H = 150;
+      const humps = 5;
+      const yMean = 1 / Math.PI;
+      let kKey = 'flt';
+
+      const hump = (t) => Math.max(0, Math.sin(2 * Math.PI * humps * t));
+
+      const paintK = () => {
+        const s = Math.min(1, Math.max(0, (Number(range?.value) || 0) / 100));
+        const alpha = 0.45 * Math.exp(-6.8 * s);
+        const n = 520;
+        let y = yMean;
+        for (let i = 0; i < n * 2; i += 1) {
+          const u = hump((i % n) / n);
+          y += alpha * (u - y);
         }
+        let dOut = '';
+        let ymin = y;
+        let ymax = y;
+        for (let i = 0; i <= n; i += 1) {
+          const t = i / n;
+          y += alpha * (hump(t) - y);
+          const x = X0 + t * (X1 - X0);
+          const yy = yBase - H * y;
+          dOut += `${i ? 'L' : 'M'}${x.toFixed(1)} ${yy.toFixed(1)}`;
+          if (y < ymin) ymin = y;
+          if (y > ymax) ymax = y;
+        }
+        if (pulses) pulses.setAttribute('d', pathFromFn(X0, X1, yBase, H, hump, n));
+        if (out) out.setAttribute('d', dOut);
+        const y0y = yBase - H * yMean;
+        if (y0Line) y0Line.setAttribute('y1', y0y.toFixed(1));
+        if (y0Line) y0Line.setAttribute('y2', y0y.toFixed(1));
+        const y0Lbl = document.getElementById('upeKY0Lbl');
+        if (y0Lbl) y0Lbl.setAttribute('y', (y0y + 4).toFixed(1));
+        if (inG) inG.style.opacity = kKey === 'y' ? '0.28' : '1';
+        if (outG) outG.style.opacity = kKey === 'uin' || kKey === 'k' ? '0.35' : '1';
+        if (y0G) y0G.style.opacity = kKey === 'uin' ? '0.35' : '1';
+        const word = s < 0.34 ? 'слабо' : s < 0.67 ? 'средне' : 'сильно';
+        if (valEl) valEl.textContent = word;
+        const ripple = ymax - ymin;
+        const rippleWord = ripple > 0.45 ? 'большая' : ripple > 0.12 ? 'заметная' : 'маленькая';
         const msgs = {
-          flt: 'RфCф: Y = Y₀ + Y₁(t) — постоянная и ripple',
-          uin: 'Uвх — АМ / импульсы до фильтра',
-          y: 'Y₀ (зелёная) + пульсация Y₁ вокруг постоянной',
-          k: 'K = Y₀/Umax = 1/π ≈ 0,318 за период T (полуволна sin)'
+          flt: `сглаживание ${word}: оранжевая ${s > 0.55 ? 'сидит у пунктира' : 'ещё повторяет горбы'} · Y₁ ${rippleWord}`,
+          uin: 'зелёные горбы — половина синуса после реле · пик = 1',
+          y: `Y₀ = 1/π ≈ 0,318 · качание Y₁ ${rippleWord}`,
+          k: 'K = Y₀/Umax = 1/π ≈ 0,318 · ползунок двигает только Y₁'
         };
-        if (live) live.textContent = msgs[key] || msgs.flt;
+        if (live) live.textContent = msgs[kKey] || msgs.flt;
       };
+
       kSlide.addEventListener('click', (e) => {
         const btn = e.target.closest('.app-purpose-card');
         if (!btn?.dataset.info) return;
-        paintK(btn.dataset.info);
+        kKey = btn.dataset.info;
+        paintK();
       });
-      paintK('flt');
+      range?.addEventListener('input', paintK);
+      paintK();
     }
 
     bindSimple('.slide-upe-vt-demod-interactive', 'upeVtDemodPanel', {
       why: {
         title: 'Зачем VT',
-        html: '<p>Транзистор в <strong>ключевом</strong> режиме заменяет контакты реле: пропускает или отрезает полупериоды АМ.</p><p>Быстрее, компактнее, удобнее в электронном исполнении.</p>',
+        html: '<p>Два транзистора заменяют контакт реле. На плюсе сети оба открыты: горб Uвх проходит на Y. На минусе оба закрыты.</p><p>Дальше тот же фильтр <strong>RфCф</strong> сглаживает горбы в Z(t).</p>',
         view: 'why'
       },
       ik0: {
         title: 'Iк0',
-        html: '<p>Один VT плохо «закрывается»: остаётся <strong>Iк0</strong> — обратный ток коллектора.</p><p>Утечка в закрытом состоянии искажает Y и даёт ошибку демодуляции.</p>',
+        html: '<p>Один транзистор в закрытом состоянии всё равно пропускает маленький ток <strong>Iк0</strong> — обратный ток коллектора.</p><p>Эта утечка попадает в Y и портит ноль демодулятора.</p>',
         view: 'ik0'
       },
       pair: {
         title: 'Пара VT',
-        html: '<p><strong>Встречное</strong> включение двух транзисторов (коллекторы вместе): утечки компенсируют друг друга.</p><p>Остаточный ток падает на <strong>3–4 порядка</strong>.</p>',
+        html: '<p>Транзисторы стоят навстречу: сигнал входит в эмиттер VT1 и выходит из эмиттера VT2. Коллекторы связаны только друг с другом.</p><p>Утечка одного упирается во второй закрытый переход. Остаточный ток меньше на <strong>3–4 порядка</strong>.</p>',
         view: 'pair'
       },
       sch: {
         title: 'Схема',
-        html: '<p>Ключ на VT1–VT2 синхронизирован с <strong>Uсети</strong> (базы). На выходе ключа — <strong>Y</strong>, после <strong>RфCф</strong> — полезный <strong>Z(t)</strong>.</p><p>Логика та же, что у демодулятора на реле.</p>',
+        html: '<p>Базы от <strong>Uсети</strong> открывают оба VT разом. На плюсе горб доходит до Y, на минусе путь оборван.</p><p><strong>RфCф</strong> сглаживает эти горбы в медленный Z(t) — как после реле.</p>',
         view: 'why'
       }
     }, 'why');
@@ -14552,6 +14674,56 @@
         }
       });
       syncViews();
+    })();
+
+    (() => {
+      const slide = document.querySelector('.slide-upe-vt-demod-interactive');
+      if (!slide) return;
+      const body1 = document.getElementById('upeVtBody1');
+      const body2 = document.getElementById('upeVtBody2');
+      const wireIn = document.getElementById('upeVtWireIn');
+      const wireOut = document.getElementById('upeVtWireOut');
+      const wireDrop = document.getElementById('upeVtWireDrop');
+      const mains = document.getElementById('upeVtMains');
+      const live = document.getElementById('upeVtLive');
+      const name1 = document.getElementById('upeVtName1');
+      const name2 = document.getElementById('upeVtName2');
+      let half = 'plus';
+
+      const paintVtHalf = (next) => {
+        half = next;
+        const open = half === 'plus';
+        [body1, body2].forEach((el) => {
+          if (!el) return;
+          el.style.fill = open ? '#dcfce7' : '#f8fafc';
+          el.style.stroke = open ? '#15803d' : '#94a3b8';
+        });
+        [wireIn, wireOut, wireDrop].forEach((el) => {
+          if (!el) return;
+          el.style.stroke = open ? '#166534' : '#cbd5e1';
+        });
+        [name1, name2].forEach((el) => {
+          if (!el) return;
+          el.style.fill = open ? '#14532d' : '#64748b';
+        });
+        if (mains) mains.textContent = open ? 'Uсети · плюс · оба открыты' : 'Uсети · минус · оба закрыты';
+        if (live) {
+          live.textContent = open
+            ? 'плюс сети: оба VT открыты, горб Uвх идёт на Y'
+            : 'минус сети: оба закрыты, путь на Y оборван';
+        }
+        slide.querySelectorAll('.em-upe-vt-demod-step').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.half === half);
+        });
+      };
+
+      slide.addEventListener('click', (e) => {
+        const step = e.target.closest('.em-upe-vt-demod-step');
+        if (!step?.dataset.half) return;
+        e.stopPropagation();
+        paintVtHalf(step.dataset.half);
+      });
+      paintVtHalf('plus');
     })();
 
     bindSimple('.slide-upe-vt-mod-interactive', 'upeVtModPanel', {
@@ -14610,16 +14782,30 @@
     if (fwSlide) {
       const live = document.getElementById('upeFwLive');
       const wave = document.getElementById('upeFwWave');
+      const waveIn = document.getElementById('upeFwIn');
+      const y0Line = document.getElementById('upeFwY0');
+      const y0Lbl = document.getElementById('upeFwY0Lbl');
       const msgs = {
-        why: 'два «горба» за период T — оба полупериода работают',
-        how: 'мост / два VT — чередование ключей',
-        gain: 'K = 2/π ≈ 0,637 · fпульс в 2 раза выше однополупериодной',
-        prac: 'меньше ripple · выше K — выгоднее для фильтра'
+        why: 'за один период T — два зелёных горба, нижняя половина не выбрасывается',
+        how: 'ключи по очереди переворачивают отрицательную половину вверх',
+        gain: 'K = Y₀/Umax = 2/π ≈ 0,637 · пульсации вдвое чаще, чем у 1/π',
+        prac: 'горбы чаще — фильтру проще, Y₁ меньше при том же RфCф'
       };
       const paintFw = (key) => {
-        if (wave) {
-          wave.setAttribute('d', pathFromFn(40, 520, 130, 50, (t) => Math.abs(Math.sin(2 * Math.PI * 3 * t)), 320));
+        const x0 = 52;
+        const x1 = 528;
+        const yBase = 150;
+        const amp = 86;
+        const cycles = 3;
+        const sine = (t) => Math.sin(2 * Math.PI * cycles * t);
+        if (waveIn) waveIn.setAttribute('d', pathFromFn(x0, x1, yBase, amp, sine, 360));
+        if (wave) wave.setAttribute('d', pathFromFn(x0, x1, yBase, amp, (t) => Math.abs(sine(t)), 360));
+        const y0 = yBase - amp * (2 / Math.PI);
+        if (y0Line) {
+          y0Line.setAttribute('y1', y0.toFixed(1));
+          y0Line.setAttribute('y2', y0.toFixed(1));
         }
+        if (y0Lbl) y0Lbl.setAttribute('y', (y0 - 8).toFixed(1));
         if (live) live.textContent = msgs[key] || msgs.why;
       };
       fwSlide.addEventListener('click', (e) => {
@@ -14633,27 +14819,33 @@
     const adSlide = document.querySelector('.slide-upe-ad-interactive');
     if (adSlide) {
       const panel = document.getElementById('upeAdPanel');
+      const live = document.getElementById('upeAdLive');
       const info = {
         path: {
           title: 'Путь сигнала',
-          html: '<p>После демодуляции аналог идёт в каскады на <strong>ОУ</strong> — усиление, суммирование, коррекция.</p>'
+          html: '<p>Демодулятор уже выдал медленный <strong>Z(t)</strong>. Дальше аналоговая часть: каскады на <strong>ОУ</strong> усиливают и складывают сигналы. Потом силовой усилитель даёт ток в привод.</p><p>Цифровая часть — ключи, логика, ШИМ — на следующих слайдах.</p>',
+          live: 'Z(t) — уже аналог. ОУ его усиливает и складывает, силовой отдаёт ток в привод'
         },
         uni: {
           title: 'Униполярные',
-          html: '<p>Сигналы и питание <strong>0…+U</strong> — часто после однополупериодного выпрямления.</p>'
+          html: '<p>Напряжение только от нуля и выше. Так бывает после однополупериодного выпрямления: горбы не уходят вниз.</p><p>Питание тоже однополярное: общий провод и <strong>+U</strong>.</p>',
+          live: 'ниже нуля линия не опускается · питание 0 и +U'
         },
         both: {
           title: 'Биполярные',
-          html: '<p><strong>±U</strong> — ФЧВ, питание ОУ ±E, знак ошибки сохраняется.</p>'
+          html: '<p>Напряжение бывает и положительным, и отрицательным. Так работает <strong>ФЧВ</strong>: знак — это направление рассогласования.</p><p>ОУ для такого сигнала питают от <strong>+E</strong> и <strong>−E</strong>.</p>',
+          live: 'волна пересекает ноль · питание ОУ +E и −E'
         },
         next: {
           title: 'Дальше',
-          html: '<p><strong>W(p) = −Z₀/Z₁</strong> — коррекция и суммирование на ОУ.</p>'
+          html: '<p>На ОУ собирают усиление и коррекцию. Передача каскада <strong>W(p) = −Z₀/Z₁</strong>.</p><p>Минус стоит потому, что сигнал заходит в инвертирующий вход.</p>',
+          live: 'W(p) = −Z₀/Z₁ · Z₀ в обратной связи, Z₁ на входе'
         }
       };
       const showAd = (key) => {
         const data = info[key] || info.path;
         if (panel) panel.innerHTML = `<h3>${data.title}</h3>${data.html}`;
+        if (live) live.textContent = data.live;
         adSlide.querySelectorAll('.upe-ad-step').forEach((b) => {
           b.classList.toggle('active', b.dataset.info === key);
         });
@@ -14662,7 +14854,7 @@
         });
       };
       adSlide.addEventListener('click', (e) => {
-        const step = e.target.closest('.upe-ad-step');
+        const step = e.target.closest('.upe-ad-step, .upe-ad-hit');
         if (!step?.dataset.info) return;
         e.stopPropagation();
         showAd(step.dataset.info);
@@ -14671,38 +14863,53 @@
     }
 
     bindSimple('.slide-upe-opamp-interactive', 'upeOpampPanel', {
+      div: {
+        title: 'Делитель',
+        html: '<p><strong>Z₁ и Z₀ стоят последовательно</strong> между входом X₁ и выходом Y. Минус-вход — отвод этого делителя.</p><p>Ток во вход ОУ почти не ответвляется, поэтому через обе Z идёт <strong>один и тот же ток</strong>. Напряжение между X₁ и Y делится пропорционально импедансам: на большей Z — большая доля.</p><p>Ползунок <strong>Z₀/Z₁</strong> удлиняет или укорачивает плечо Z₀ на схеме.</p>'
+      },
+      gain: {
+        title: 'Усиление',
+        html: '<p>ОУ двигает выход, пока отвод делителя не сравняется с плюс-входом. При <strong>X₂ = 0</strong> отвод держится около <strong>нуля</strong>.</p><p>Тогда всё X₁ падает на Z₁, всё Y — на Z₀, токи равны:</p><p class="char-eq">X₁ / Z₁ = −Y / Z₀</p><p class="char-eq">Y ≈ −(Z₀ / Z₁) · X₁</p><p>Минус — вход инвертирующий: выход идёт в другую сторону. Крутите <strong>Z₀/Z₁</strong> и <strong>X₁</strong>: модуль Y больше модуля X₁ во столько раз, каково отношение импедансов.</p>'
+      },
       fn: {
         title: 'Функция',
+        view: 'parts',
         html: '<p>ОУ с обратной связью <strong>усиливает разность</strong> входов (с учётом Z₁, Z₂, Z₀).</p><p>В УПЭ — аналог, АМ‑цепи, корректирующие фильтры.</p>'
       },
       x1: {
         title: 'X₁',
-        html: '<p><strong>Инвертирующий</strong> вход (−) через импеданс <strong>Z₁</strong>.</p><p>Сигнал X₁ задаёт ток во входной цепи ОС.</p>'
+        view: 'parts',
+        html: '<p><strong>Инвертирующий</strong> вход (−) через импеданс <strong>Z₁</strong>.</p><p>Z₁ — одно плечо делителя: вместе с Z₀ стоит между X₁ и Y.</p>'
       },
       x2: {
         title: 'X₂',
-        html: '<p><strong>Неинвертирующий</strong> вход (+) через <strong>Z₂</strong>.</p><p>Часто X₂ = 0 (вход на «землю» через Z₂).</p>'
+        view: 'parts',
+        html: '<p><strong>Неинвертирующий</strong> вход (+) через <strong>Z₂</strong>.</p><p>Часто X₂ = 0 (вход на «землю» через Z₂). Тогда отвод делителя ОУ держит около нуля.</p>'
       },
       z0: {
         title: 'Z₀',
-        html: '<p><strong>Обратная связь</strong> Z₀: с выхода Y на инвертирующий узел.</p><p>Вместе с Z₁ задаёт передачу: примерно <span class="char-eq">−Z₀/Z₁</span>.</p>'
+        view: 'parts',
+        html: '<p><strong>Обратная связь</strong> Z₀ — второе плечо делителя: с выхода Y на инвертирующий узел.</p><p>Вместе с Z₁ задаёт передачу: примерно <span class="char-eq">−Z₀/Z₁</span>.</p>'
       },
       y: {
         title: 'Y',
-        html: '<p>Выход <strong>Y</strong> — усиленная разность входов с учётом цепей Z.</p>'
+        view: 'parts',
+        html: '<p>Выход <strong>Y</strong> — второй конец делителя. Его величина и знак такие, чтобы отвод остался у нуля.</p>'
       },
       sup: {
         title: '±E',
+        view: 'parts',
         html: '<p>Питание <strong>+E</strong> и <strong>−E</strong>: без насыщения выход держится в рабочем диапазоне.</p>'
       }
-    }, 'fn');
+    }, 'div');
 
     const oaSlide = document.querySelector('.slide-upe-opamp-interactive');
     if (oaSlide) {
       oaSlide.classList.add('is-picking');
       const syncOa = (key) => {
+        const story = key === 'div' || key === 'gain';
         oaSlide.querySelectorAll('.upe-oa-node').forEach((n) => {
-          n.classList.toggle('is-on', n.dataset.info === key || key === 'fn');
+          n.classList.toggle('is-on', story || n.dataset.info === key || key === 'fn');
         });
       };
       oaSlide.addEventListener('click', (e) => {
@@ -14711,7 +14918,60 @@
         const card = e.target.closest('.app-purpose-card');
         if (card?.dataset.info) syncOa(card.dataset.info);
       });
-      syncOa('fn');
+      const kInput = document.getElementById('upeOaK');
+      const xInput = document.getElementById('upeOaX');
+      const kVal = document.getElementById('upeOaKVal');
+      const xVal = document.getElementById('upeOaXVal');
+      const live = document.getElementById('upeOaLive');
+      const z0Box = document.getElementById('upeOaZ0Box');
+      const z0Lbl = document.getElementById('upeOaZ0Lbl');
+      const kTag = document.getElementById('upeOaKTag');
+      const iArrow = document.getElementById('upeOaIArrow');
+      const meterX = document.getElementById('upeOaMeterX');
+      const meterY = document.getElementById('upeOaMeterY');
+      const meterXLbl = document.getElementById('upeOaMeterXLbl');
+      const meterYLbl = document.getElementById('upeOaMeterYLbl');
+      const ex = document.getElementById('upeOaEx');
+      const num = (n) => {
+        const t = Math.round(Math.abs(n) * 100) / 100;
+        return Number.isInteger(t) ? String(t) : String(t).replace('.', ',');
+      };
+      const signed = (n) => (Math.abs(n) < 0.001 ? '0' : (n > 0 ? '+' : '−') + num(n));
+      const tone = (n) => (n > 0.001 ? '#1d4ed8' : n < -0.001 ? '#c2410c' : '#94a3b8');
+      const paintOa = () => {
+        const k = Number(kInput.value) / 2;
+        const x = Number(xInput.value) / 4;
+        const y = -k * x;
+        const w = Math.round(36 + k * 28);
+        if (kVal) kVal.textContent = num(k);
+        if (xVal) xVal.textContent = signed(x);
+        if (live) live.textContent = `Y ≈ ${signed(y)} при X₁ = ${signed(x)}`;
+        if (z0Box) z0Box.setAttribute('width', String(w));
+        if (z0Lbl) z0Lbl.setAttribute('x', String(360 + w / 2));
+        if (kTag) kTag.textContent = `×${num(k)}`;
+        if (iArrow) iArrow.setAttribute('d', `M${Math.min(360 + w + 8, 530)} 28 H546`);
+        if (meterX) {
+          meterX.style.width = `${Math.max(2, Math.abs(x) * 18)}%`;
+          meterX.style.background = tone(x);
+        }
+        if (meterY) {
+          meterY.style.width = `${Math.max(2, Math.abs(y) * 18)}%`;
+          meterY.style.background = tone(y);
+        }
+        if (meterXLbl) {
+          meterXLbl.textContent = signed(x);
+          meterXLbl.style.color = tone(x);
+        }
+        if (meterYLbl) {
+          meterYLbl.textContent = signed(y);
+          meterYLbl.style.color = tone(y);
+        }
+        if (ex) ex.textContent = `сейчас Z₀/Z₁ = ${num(k)}, Y ≈ ${signed(y)}`;
+      };
+      kInput?.addEventListener('input', paintOa);
+      xInput?.addEventListener('input', paintOa);
+      syncOa('div');
+      paintOa();
     }
 
     const oaTfSlide = document.querySelector('.slide-upe-opamp-tf-interactive');
@@ -14890,6 +15150,11 @@
       const panel = document.getElementById('upeDigitalPanel');
       const live = document.getElementById('upeDigitalLive');
       const info = {
+        bridge: {
+          title: 'Переход',
+          html: '<p>Слайды про <strong>ОУ</strong> закончились: там сигнал непрерывный, передача <span class="char-eq">W(p) = −Z₀/Z₁</span>.</p><p>Дальше цифра. Уровень только <strong>0</strong> или <strong>1</strong>. Из этого на следующих слайдах собирают ключ, логику, компаратор и ШИМ, потом микропроцессорный регулятор.</p>',
+          live: 'после ОУ сигнал уже не плавный: только 0 и 1'
+        },
         where: {
           title: 'Где',
           html: '<p>Дискретные и цифровые сигналы широко применяют в автоматике и САУ.</p><p>Верхний уровень (SCADA) и нижний — тоже цифровой: преобразования АЦП/ЦАП через микропроцессорные устройства.</p>',
@@ -14917,12 +15182,12 @@
         },
         ff: {
           title: 'Триггеры',
-          html: '<p><strong>Триггеры</strong> — основа счётчиков и элементов памяти.</p><p>Организация памяти, АЦП и ЦАП — тема 5. Далее — пример схемы управления силовым блоком по ШИМ.</p>',
+          html: '<p><strong>Триггеры</strong> — основа счётчиков и элементов памяти.</p><p>Организация памяти, АЦП и ЦАП. Далее — пример схемы управления силовым блоком по ШИМ.</p>',
           live: 'триггер → счётчик · память · далее ШИМ'
         }
       };
       const showDig = (key) => {
-        const data = info[key] || info.where;
+        const data = info[key] || info.bridge;
         if (panel) panel.innerHTML = `<h3>${data.title}</h3>${data.html}`;
         if (live) live.textContent = data.live;
         digSlide.querySelectorAll('.app-purpose-card').forEach((b) => {
@@ -14938,7 +15203,7 @@
         e.stopPropagation();
         showDig(btn.dataset.info);
       });
-      showDig('where');
+      showDig('bridge');
     }
 
     const ekeysSlide = document.querySelector('.slide-upe-ekeys-interactive');
@@ -14947,29 +15212,29 @@
       const live = document.getElementById('upeEkeysLive');
       const info = {
         why: {
-          title: 'Обзор',
-          html: '<p>Электронные ключи: <strong>а</strong> — транзистор в ключевом режиме; <strong>б</strong> — оптопара (оптрон).</p><p>Чаще всего — транзисторы в ключевом режиме; также широко применяют ключи на оптопарах.</p>',
-          live: 'а — VT в ключевом режиме · б — оптопара'
+          title: 'Что делает',
+          html: '<p>Электронный ключ <strong>пропускает ток или обрывает цепь</strong>. Есть ток — логическая «1», тока почти нет — «0».</p><p>Чаще ключ делают на транзисторе. Оптопару ставят, когда управление и силовую цепь нельзя соединять проводом.</p>',
+          live: '«1» — ток есть, «0» — тока нет'
         },
         vt: {
-          title: 'а) VT',
-          html: '<p>Простейший вариант — ключ на <strong>p-n-p</strong> транзисторе.</p><p>Прямоугольные импульсы <strong>отрицательной</strong> полярности на базу переводят VT из закрытого состояния в открытое.</p>',
-          live: 'p-n-p · отриц. импульсы на базу → VT открыт'
+          title: 'Транзистор',
+          html: '<p>Простейший ключ — <strong>p-n-p</strong> транзистор.</p><p>Прямоугольный <strong>отрицательный</strong> импульс на базу открывает его: через коллектор и Rк идёт ток. Это логическая «1».</p>',
+          live: 'минус на базе → p-n-p открыт → ток через Rк'
         },
         lvl: {
-          title: '0 / 1',
-          html: '<p><strong>«1»</strong> — отриц. импульс, VT открыт, есть ток коллектора.</p><p><strong>«0»</strong> — высокий потенциал базы, VT закрыт, тока почти нет.</p>',
-          live: '«1» = ток коллектора · «0» = тока нет'
+          title: '0 и 1',
+          html: '<p><strong>«1»</strong> — на базе отрицательный импульс, транзистор открыт, в коллекторе есть ток.</p><p><strong>«0»</strong> — на базе высокий потенциал, транзистор закрыт, тока почти нет.</p>',
+          live: 'у p-n-p единица — это минус на базе, не плюс'
         },
         opto: {
-          title: 'б) ОП',
-          html: '<p>В одном корпусе — <strong>светодиод</strong> и <strong>фототранзистор</strong>.</p><p>Ток через светодиод → световой поток → фототранзистор открывается. Вместе с R и источником E формируется <strong>Uᵧ</strong> для базы силового транзистора.</p>',
-          live: 'светодиод + фото VT → Uᵧ на силовой каскад'
+          title: 'Оптопара',
+          html: '<p>В одном корпусе светодиод и фототранзистор. Ток через светодиод даёт свет, свет открывает фототранзистор.</p><p>Оптопара, резисторы и источник E собирают напряжение <strong>Uᵧ</strong> для базы силового транзистора.</p>',
+          live: 'ток → свет → фототранзистор → Uᵧ на силовой каскад'
         },
         iso: {
           title: 'Развязка',
-          html: '<p>Главное преимущество ключей на оптопарах — <strong>нет гальванической связи</strong> между цепью дискретных управляющих сигналов и силовыми цепями.</p><p>Это повышает надёжность устройств.</p>',
-          live: 'гальваническая развязка → выше надёжность'
+          html: '<p>У ключа на оптопаре <strong>нет общего провода</strong> между дискретными сигналами управления и силовой цепью. Связь только световая.</p><p>Поэтому такое устройство надёжнее.</p>',
+          live: 'у управления и силы нет общей цепи — так надёжнее'
         }
       };
       const showEk = (key) => {
@@ -15508,7 +15773,7 @@
           }
           if (texts[1]) texts[1].setAttribute('fill', on ? '#1e3a8a' : '#94a3b8');
           const inj = document.getElementById('r2rInj' + i);
-          if (inj) inj.setAttribute('opacity', on ? '1' : '0.12');
+          if (inj) inj.setAttribute('opacity', on ? '1' : '0');
         });
         const ios = document.getElementById('r2rIosLab');
         if (ios) ios.textContent = 'Iос = ' + f;

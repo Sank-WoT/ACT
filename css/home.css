@@ -259,6 +259,17 @@ a { color: inherit; text-decoration: none; }
   display: none;
 }
 
+.groups-extra-block + .groups-extra-block {
+  margin-top: 22px;
+}
+
+.groups-extra-title {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
 .groups-table-wrap {
   overflow-x: auto;
 }
