@@ -17119,6 +17119,29 @@
       paint();
     })();
 
+    bindAdc('.slide-adc-zwhy-interactive', 'adcZwhyPanel', 'adcZwhyLive', {
+      list: {
+        title: 'Список',
+        html: '<p>После АЦП в контроллере нет кривой <strong>U(t)</strong>. Есть список чисел: текущий отсчёт и предыдущие.</p><p>Формулы для непрерывного сигнала к этому списку не применяются. <strong>Z</strong> — способ записать список так, чтобы из него собрать фильтр.</p>',
+        live: 'после АЦП кривой нет — есть список чисел'
+      },
+      mem: {
+        title: 'Память',
+        html: '<p>Отсчёт «сейчас» пишут как <strong>x</strong>. Прошлый такт — <strong>x/z</strong>. Два такта назад — <strong>x/z²</strong>.</p><p><strong>1/z</strong> значит «взять число из прошлого такта». Это оператор задержки, не число, которое надо вычислить.</p>',
+        live: 'такт назад = x/z'
+      },
+      recipe: {
+        title: 'Рецепт',
+        html: '<p>Фильтр из списка входа делает список выхода: сгладить шум, запомнить, вычесть.</p><p>Этот рецепт записывают одной функцией <strong>H(z)</strong>. Выход: <strong>Y(z) = H(z) · X(z)</strong>.</p>',
+        live: 'Y(z) = H(z) · X(z)'
+      },
+      plc: {
+        title: 'ПЛК',
+        html: '<p>В программе комплексный <strong>z</strong> не считают. Там ячейки памяти — «сейчас» и «прошлый такт» — и обычная арифметика.</p><p>Z нужен на бумаге: рецепт короткий, и по нему видно, какие прошлые отсчёты брать.</p>',
+        live: 'в ПЛК z не считают — там ячейки памяти'
+      }
+    }, 'list');
+
     let adcZdefShow = () => {};
     bindAdc('.slide-adc-zdef-interactive', 'adcZdefPanel', 'adcZdefLive', {
       def: {
@@ -17267,7 +17290,7 @@
     bindAdc('.slide-adc-zgeo-interactive', 'adcZgeoPanel', 'adcZgeoLive', {
       idea: {
         title: 'Идея',
-        html: '<p>Все единицы — частный случай <strong>a = 1</strong>. Для любого вещественного a: {x<sub>k</sub>} = (1, a, a<sup>2</sup>, …).</p><p class="adc-zdef-panel-eq"><span class="char-eq"><var>X</var>(<var>z</var>) = </span>' + zFrac('<var>z</var>', '<var>z</var> − <var>a</var>') + '</p><p>Ряд сходится при <strong>|z| &gt; |a|</strong>.</p>',
+        html: '<p>Все единицы — частный случай <strong>a = 1</strong>. Для любого вещественного a: {x<sub>k</sub>} = (1, a, a<sup>2</sup>, …).</p><p>На рисунке <strong>a = 0,7</strong>: высоты 1, 0,70, 0,49, … — это 0,7<sup>k</sup>. Каждый следующий отсчёт в 0,7 раза меньше предыдущего.</p><p class="adc-zdef-panel-eq"><span class="char-eq"><var>X</var>(<var>z</var>) = </span>' + zFrac('<var>z</var>', '<var>z</var> − <var>a</var>') + '</p><p>Ряд сходится при <strong>|z| &gt; |a|</strong>.</p>',
         live: '<span class="char-eq">(1, a, a<sup>2</sup>, …) → </span>' + zFrac('<var>z</var>', '<var>z</var> − <var>a</var>')
       },
       half: {
@@ -17347,6 +17370,9 @@
         if (note) note.innerHTML = shown >= n ? ('сходится при |z| &gt; |' + (key === 'idea' ? 'a' : String(a)) + '|') : '';
         const cap = byId('adcZgeoCaption');
         if (cap) cap.innerHTML = key === 'idea' ? '{x<sub>k</sub>} = (1, a, a², …)' : ('a = ' + String(a) + ' · {1, a, a², …}');
+        const aShown = { idea: '0,7', half: '½', one: '1', grow: '1,5' }[key];
+        const foot = byId('adcZgeoFoot');
+        if (foot) foot.textContent = 'a = ' + aShown + ': следующий × ' + aShown;
       };
       adcZgeoShow = (k) => { key = k; shown = n; stopPlay(); paint(); };
       const play = byId('adcZgeoPlay');
@@ -17765,7 +17791,7 @@
     bindAdc('.slide-adc-zinv-interactive', 'adcZinvPanel', 'adcZinvLive', {
       idea: {
         title: 'Идея',
-        html: '<p>Прямое Z: отсчёты → формула X(z). <strong>Обратное</strong>: формула → снова {x<sub>k</sub>}.</p><p>Для курса достаточно таблицы и разложения в ряд — без вычетов и контура.</p>',
+        html: '<p>Прямое Z: отсчёты → формула X(z). <strong>Обратное</strong>: формула → снова {x<sub>k</sub>}.</p><p>Таблица и разложение в ряд — без вычетов и контура.</p>',
         live: '<span class="char-eq">X(z) → {x<sub>k</sub>}</span>'
       },
       tab: {
@@ -17870,6 +17896,11 @@
         title: 'Где срез',
         html: '<p>У этой формулы |H| падает до 0.7 около <strong>0.7 кГц</strong>. Это и есть срез, его не видно из записи H(z) без подстановки.</p><p>На <strong>20 кГц</strong> остаётся около 0.05: эти частоты задавлены. До 22 кГц — половина такта 44.1 кГц.</p>',
         live: '<span class="char-eq">срез ≈ 0.7 кГц</span>'
+      },
+      calc: {
+        title: 'Расчёт',
+        html: '<p>Каждый такт ПЛК: <span class="char-eq">y = 0,1 x + 0,9 y<sub>−1</sub></span>. <var>z</var><sup>−1</sup> — ячейка прошлого y.</p><p>Постоянный x: ячейки равны, 0,1 + 0,9 = 1, выход как вход.</p><p>Знак каждый такт: A = 0,1 − 0,9 A → A = 0,1/1,9 ≈ 0,05. Это 20 кГц на графике.</p>',
+        live: '<span class="char-eq">y = 0,1 x + 0,9 y<sub>−1</sub></span>'
       }
     }, 'hz', (key) => adcZfrOnShow(key));
 
@@ -17887,6 +17918,15 @@
       const play = document.getElementById('adcZfrPlay');
       const playLab = document.getElementById('adcZfrPlayLab');
       const live = document.getElementById('adcZfrLive');
+      const graphG = document.getElementById('adcZfrGraph');
+      const calcG = document.getElementById('adcZfrCalc');
+      const calcPlay = document.getElementById('adcZfrCalcPlay');
+      const calcPlayLab = document.getElementById('adcZfrCalcPlayLab');
+      const calcX = document.getElementById('adcZfrCx');
+      const calcY1 = document.getElementById('adcZfrCy1');
+      const calcY = document.getElementById('adcZfrCy');
+      const calcEq1 = document.getElementById('adcZfrCeq1');
+      const calcEq2 = document.getElementById('adcZfrCeq2');
       if (!slide || !svg || !curve || !mark || !dot || !waveIn || !waveOut) return;
       const FS = 44100;
       const FMAX = 22050;
@@ -17905,6 +17945,8 @@
       let current = 'hz';
       let fromPlay = false;
       let timer = 0;
+      let calcTimer = 0;
+      let calcStep = 0;
       const pts = [];
       for (let i = 0; i <= 120; i += 1) pts.push(mag((FMAX * i) / 120));
       curve.setAttribute('points', pts.map((m, i) => xOf((FMAX * i) / 120).toFixed(1) + ',' + yOf(m).toFixed(1)).join(' '));
@@ -17954,6 +17996,27 @@
         if (timer) { clearInterval(timer); timer = 0; }
         if (playLab) playLab.textContent = '▶ ход';
       };
+      const stopCalc = () => {
+        if (calcTimer) { clearInterval(calcTimer); calcTimer = 0; }
+        if (calcPlayLab) calcPlayLab.textContent = '▶ ход';
+      };
+      const paintCalc = () => {
+        const plus = calcStep % 2 === 0;
+        if (calcX) calcX.textContent = plus ? '+1' : '−1';
+        if (calcY1) calcY1.textContent = plus ? '−0,05' : '+0,05';
+        if (calcY) calcY.textContent = plus ? '+0,05' : '−0,05';
+        if (calcEq1) calcEq1.textContent = plus
+          ? '0,1 · (+1) + 0,9 · (−0,05)'
+          : '0,1 · (−1) + 0,9 · (+0,05)';
+        if (calcEq2) calcEq2.textContent = plus
+          ? '= 0,10 − 0,045 = 0,055 ≈ 0,05'
+          : '= −0,10 + 0,045 = −0,055 ≈ −0,05';
+        if (live && current === 'calc') {
+          live.innerHTML = plus
+            ? '<span class="char-eq">0,10 − 0,045 = 0,055 ≈ 0,05</span> · выход +0,05'
+            : '<span class="char-eq">−0,10 + 0,045 = −0,055 ≈ −0,05</span> · выход −0,05';
+        }
+      };
       const setF = (f, toAch) => {
         freq = Math.max(0, Math.min(FMAX, f));
         if (toAch) {
@@ -17971,6 +18034,13 @@
       adcZfrOnShow = (key) => {
         current = key;
         if (!fromPlay && timer) stop();
+        if (key !== 'calc') stopCalc();
+        if (graphG) graphG.classList.toggle('is-on', key !== 'calc');
+        if (calcG) calcG.classList.toggle('is-on', key === 'calc');
+        if (key === 'calc') {
+          paintCalc();
+          return;
+        }
         if (key === 'cut') freq = 740;
         drawMark();
         if (key === 'ach' || key === 'cut') writeLive();
@@ -18004,7 +18074,176 @@
           }, 900);
         });
       }
-      drawMark();
+      if (calcPlay) {
+        calcPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (calcTimer) { stopCalc(); return; }
+          if (calcPlayLab) calcPlayLab.textContent = '■ стоп';
+          calcStep = 0;
+          paintCalc();
+          let i = 0;
+          calcTimer = setInterval(() => {
+            i += 1;
+            if (i >= 4) { stopCalc(); return; }
+            calcStep += 1;
+            paintCalc();
+          }, 1100);
+        });
+      }
+      const activeBtn = slide.querySelector('.app-purpose-card.active');
+      adcZfrOnShow((activeBtn && activeBtn.dataset.info) || 'hz');
+    })();
+
+    (() => {
+      const slide = document.querySelector('.slide-adc-zw-interactive');
+      if (!slide) return;
+      const svg = document.getElementById('adcZwSvg');
+      const ref = document.getElementById('adcZwRef');
+      const curve = document.getElementById('adcZwCurve');
+      const mark = document.getElementById('adcZwMark');
+      const dot = document.getElementById('adcZwDot');
+      const waveIn = document.getElementById('adcZwIn');
+      const waveGhost = document.getElementById('adcZwGhost');
+      const waveOut = document.getElementById('adcZwOut');
+      const outAmp = document.getElementById('adcZwOutAmp');
+      const hit = document.getElementById('adcZwHit');
+      const live = document.getElementById('adcZwLive');
+      const panel = document.getElementById('adcZwPanel');
+      const range = document.getElementById('adcZwA');
+      const aLab = document.getElementById('adcZwALab');
+      const bLab = document.getElementById('adcZwBLab');
+      if (!svg || !curve || !range) return;
+      const FS = 44100;
+      const FMAX = 22050;
+      const x0 = 48;
+      const y0 = 18;
+      const pw = 286;
+      const ph = 164;
+      const fmt = (n) => n.toFixed(2).replace('.', ',');
+      const mag = (f, aa) => {
+        const th = (2 * Math.PI * f) / FS;
+        const b = 1 - aa;
+        return b / Math.sqrt(1 + aa * aa - 2 * aa * Math.cos(th));
+      };
+      const xOf = (f) => x0 + (f / FMAX) * pw;
+      const yOf = (m) => y0 + (1 - Math.max(0, Math.min(1, m))) * ph;
+      const curvePts = (aa) => {
+        const pts = [];
+        for (let i = 0; i <= 120; i += 1) {
+          const f = (FMAX * i) / 120;
+          pts.push(xOf(f).toFixed(1) + ',' + yOf(mag(f, aa)).toFixed(1));
+        }
+        return pts.join(' ');
+      };
+      const cutoffOf = (aa) => {
+        if (mag(FMAX, aa) >= 0.7) return null;
+        let lo = 0;
+        let hi = FMAX;
+        for (let i = 0; i < 28; i += 1) {
+          const mid = (lo + hi) / 2;
+          if (mag(mid, aa) > 0.7) lo = mid;
+          else hi = mid;
+        }
+        return hi;
+      };
+      const fmtF = (f) => {
+        if (f >= 1000) {
+          const k = f / 1000;
+          const s = Math.abs(k - Math.round(k)) < 0.05 ? String(Math.round(k)) : k.toFixed(1);
+          return s.replace('.', ',') + ' кГц';
+        }
+        if (f >= 80) return (f / 1000).toFixed(2).replace('.', ',') + ' кГц';
+        return Math.round(f) + ' Гц';
+      };
+      let a = 0.9;
+      let freq = 5000;
+      const wavePts = (mid, amp) => {
+        const wx = 368;
+        const ww = 330;
+        const hAmp = 28;
+        if (freq < 40) {
+          const y = (mid - amp * hAmp).toFixed(1);
+          return wx + ',' + y + ' ' + (wx + ww) + ',' + y;
+        }
+        const pts = [];
+        for (let i = 0; i <= 72; i += 1) {
+          const t = i / 72;
+          const yy = mid - Math.sin(t * 2.5 * Math.PI * 2) * amp * hAmp;
+          pts.push((wx + t * ww).toFixed(1) + ',' + yy.toFixed(1));
+        }
+        return pts.join(' ');
+      };
+      const hintOf = (aa, cut) => {
+        if (aa >= 0.95) return 'Память почти единица: выход тяжело сдвигается, срез очень низкий.';
+        if (aa >= 0.85) return 'Как на слайде АЧХ: свежий отсчёт 0,1, история 0,9.';
+        if (aa >= 0.65) return 'Память слабее — срез выше, высокая частота давится меньше.';
+        return 'Лёгкий фильтр: текущий отсчёт весомый, оранжевая кривая почти не падает.';
+      };
+      const paint = () => {
+        const b = 1 - a;
+        const m = mag(freq, a);
+        const cut = cutoffOf(a);
+        const m20 = mag(20000, a);
+        if (ref) ref.setAttribute('points', curvePts(0.9));
+        curve.setAttribute('points', curvePts(a));
+        const x = xOf(freq);
+        const y = yOf(m);
+        if (mark) {
+          mark.setAttribute('x1', String(x));
+          mark.setAttribute('x2', String(x));
+        }
+        if (dot) {
+          dot.setAttribute('cx', String(x));
+          dot.setAttribute('cy', String(y));
+        }
+        if (waveIn) waveIn.setAttribute('points', wavePts(70, 1));
+        if (waveGhost) waveGhost.setAttribute('points', wavePts(164, 1));
+        if (waveOut) waveOut.setAttribute('points', wavePts(164, m));
+        if (outAmp) outAmp.textContent = 'A = ' + m.toFixed(2);
+        if (aLab) aLab.textContent = fmt(a);
+        if (bLab) bLab.textContent = fmt(b);
+        const aHund = Math.round(a * 100);
+        slide.querySelectorAll('.app-purpose-card').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.a) === aHund);
+        });
+        if (live) {
+          const cutTxt = cut == null ? 'среза нет до 22 кГц' : 'срез ≈ ' + fmtF(cut);
+          live.innerHTML = '<span class="char-eq">y = ' + fmt(b) + ' x + ' + fmt(a) + ' y</span> · ' + cutTxt + ' · 20 кГц |H| = ' + m20.toFixed(2).replace('.', ',');
+        }
+        if (panel) {
+          panel.innerHTML = '<h3>Веса</h3><p class="adc-zdef-panel-eq"><span class="char-eq"><var>H</var>(<var>z</var>) = ' + fmt(b) + ' / (1 − ' + fmt(a) + ' <var>z</var><sup>−1</sup>)</span></p><p>Сумма ' + fmt(b) + ' + ' + fmt(a) + ' = 1, на нуле |H| = 1.</p><p>' + hintOf(a, cut) + '</p>';
+        }
+      };
+      const setA = (next) => {
+        a = Math.max(0.2, Math.min(0.99, next));
+        range.value = String(Math.round(a * 100));
+        paint();
+      };
+      slide.querySelectorAll('.app-purpose-card').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setA(Number(btn.dataset.a) / 100);
+        });
+      });
+      const stopRange = (e) => e.stopPropagation();
+      range.addEventListener('click', stopRange);
+      range.addEventListener('pointerdown', stopRange);
+      range.addEventListener('input', () => setA(Number(range.value) / 100));
+      if (hit) {
+        hit.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pt = svg.createSVGPoint();
+          pt.x = e.clientX;
+          pt.y = e.clientY;
+          const ctm = svg.getScreenCTM();
+          if (!ctm) return;
+          const p = pt.matrixTransform(ctm.inverse());
+          let f = ((p.x - x0) / pw) * FMAX;
+          freq = Math.round(Math.max(0, Math.min(FMAX, f)) / 50) * 50;
+          paint();
+        });
+      }
+      paint();
     })();
 
     bindAdc('.slide-adc-plc-interactive', 'adcPlcPanel', 'adcPlcLive', {
