@@ -6,30 +6,51 @@
 <h1>Аппаратно-программные средства автоматизации</h1>
 <p>Средства автоматизации и управления</p></section>
 
-<section class="slide slide-agenda"><h2>Содержание</h2><div class="slide-body"><ol>
-<li>Тема 5 · зачем</li>
+<section class="slide slide-agenda slide-agenda-dense"><h2>Содержание</h2><div class="slide-body"><ol>
+<li>Зачем АПС</li>
 <li>Средства управления объектом</li>
+<li>Нулевое поколение</li>
+<li>Бэббидж</li>
+<li>Реле</li>
+<li>Первое поколение</li>
+<li>ENIAC</li>
+<li>После ENIAC</li>
+<li>Фон Нейман</li>
+<li>Архитектура фон Неймана</li>
+<li>Второе поколение</li>
+<li>PDP-1</li>
+<li>PDP-8</li>
+<li>IBM 7090 и 1401</li>
+<li>CDC 6600</li>
+<li>Третье поколение</li>
+<li>IBM 360</li>
+<li>Нововведения 360</li>
+<li>Четвёртое поколение</li>
+<li>Центральный процессор</li>
+<li>Регистры</li>
+<li>Конвейеры</li>
+<li>Пять ступеней</li>
+<li>Две цепочки</li>
+<li>Ядра</li>
 <li>Универсальные и специализированные</li>
-<li>Универсальные ЭВМ в АСУ</li>
 <li>Критерии выбора ЭВМ</li>
-<li>ВУ · мощность · память</li>
 <li>Тенденции развития</li>
 </ol></div></section>
 
 <section class="slide slide-em-ac-interactive slide-aps-why-interactive is-picking">
-<h2>Тема 5 · зачем</h2>
+<h2>Зачем АПС</h2>
 <div class="slide-body asutp-interactive">
 <div class="asutp-main">
 <p class="asutp-hint">От контроллеров — к аппаратно-программным средствам АСУ. Жмите блок</p>
 <div class="app-purpose-grid em-fast-grid em-aps-cards">
-<button type="button" class="app-purpose-card active" data-info="theme"><strong>Тема 5</strong><span>АПС</span></button>
+<button type="button" class="app-purpose-card active" data-info="theme"><strong>АПС</strong><span>средства</span></button>
 <button type="button" class="app-purpose-card" data-info="hard"><strong>Аппаратура</strong><span>ЭВМ · ВУ</span></button>
 <button type="button" class="app-purpose-card" data-info="soft"><strong>Программы</strong><span>семейства</span></button>
 <button type="button" class="app-purpose-card" data-info="asu"><strong>В АСУ</strong><span>управление</span></button>
 </div>
 <div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsWhyLive">аппаратно-программные средства — основа управления в АСУ</p></div>
 <div class="asutp-diagram-wrap">
-<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Тема 5">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Зачем АПС">
 <defs><marker id="apsWhyArr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#64748b"/></marker></defs>
 <rect width="640" height="280" fill="#fff"/>
 <g class="aps-node is-on" data-info="theme" style="cursor:pointer">
@@ -55,7 +76,7 @@
 </div>
 </div>
 <aside class="asutp-panel" id="apsWhyPanel">
-<h3>Тема 5</h3>
+<h3>АПС</h3>
 <p>Аппаратно-программные средства автоматизации: ЭВМ, внешние устройства и программные семейства для АСУ.</p>
 </aside>
 </div>
@@ -109,6 +130,1285 @@
 </div>
 </section>
 
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-gen0-interactive is-picking">
+<h2>Нулевое поколение</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Механика, 1642–1945. Жмите имя</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="years"><strong>Годы</strong><span>до электроники</span></button>
+<button type="button" class="app-purpose-card" data-info="pascal"><strong>Паскаль</strong><span>+ и −</span></button>
+<button type="button" class="app-purpose-card" data-info="leib"><strong>Лейбниц</strong><span>четыре действия</span></button>
+<button type="button" class="app-purpose-card" data-info="mech"><strong>Механика</strong><span>шестерёнки</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsGen0Live">нулевое поколение — механические компьютеры, 1642–1945</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Нулевое поколение">
+<rect width="640" height="280" fill="#fff"/>
+<line x1="50" y1="140" x2="590" y2="140" stroke="#cbd5e1" stroke-width="2"/>
+<g class="aps-node is-on" data-info="years" style="cursor:pointer">
+<rect x="40" y="20" width="200" height="52" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="140" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">1642 — 1945</text>
+</g>
+<g class="aps-node" data-info="mech" style="cursor:pointer">
+<rect x="400" y="20" width="200" height="52" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="500" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">шестерёнки · вручную</text>
+</g>
+<g class="aps-node" data-info="pascal" style="cursor:pointer">
+<circle cx="160" cy="140" r="12" fill="#1d4ed8"/>
+<rect x="70" y="168" width="180" height="88" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="160" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">Паскаль</text>
+<text x="160" y="232" text-anchor="middle" font-size="13" fill="#64748b">1642 · только + и −</text>
+</g>
+<g class="aps-node" data-info="leib" style="cursor:pointer">
+<circle cx="480" cy="140" r="12" fill="#c2410c"/>
+<rect x="390" y="168" width="180" height="88" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="480" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Лейбниц</text>
+<text x="480" y="232" text-anchor="middle" font-size="13" fill="#64748b">+ − × ÷</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsGen0Panel">
+<h3>Годы</h3>
+<p>Нулевое поколение — механические компьютеры, 1642–1945. Электроники ещё нет.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-bab-interactive is-picking">
+<h2>Бэббидж</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Разностная и аналитическая машины. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="diff"><strong>Разностная</strong><span>один алгоритм</span></button>
+<button type="button" class="app-purpose-card" data-info="anal"><strong>Аналитическая</strong><span>четыре блока</span></button>
+<button type="button" class="app-purpose-card" data-info="ada"><strong>Ада</strong><span>программы</span></button>
+<button type="button" class="app-purpose-card" data-info="fail"><strong>Не достроил</strong><span>дедушка ЭВМ</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsBabLive">разностная машина — таблицы для навигации, один алгоритм</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Бэббидж">
+<defs><marker id="apsBabArr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#64748b"/></marker></defs>
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node" data-info="anal" style="cursor:pointer">
+<rect x="16" y="90" width="110" height="90" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="71" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">ввод</text>
+<text x="71" y="154" text-anchor="middle" font-size="12" fill="#64748b">перфокарты</text>
+</g>
+<path d="M126 135 H154" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#apsBabArr)"/>
+<g class="aps-node" data-info="anal" style="cursor:pointer">
+<rect x="156" y="70" width="130" height="130" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="221" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">память</text>
+<text x="221" y="150" text-anchor="middle" font-size="12" fill="#64748b">1000 × 50</text>
+</g>
+<path d="M286 115 H314" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#apsBabArr)"/>
+<path d="M314 155 H286" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#apsBabArr)"/>
+<g class="aps-node" data-info="anal" style="cursor:pointer">
+<rect x="316" y="70" width="130" height="130" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="381" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">счёт</text>
+<text x="381" y="150" text-anchor="middle" font-size="12" fill="#64748b">+ − × ÷</text>
+</g>
+<path d="M446 135 H474" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#apsBabArr)"/>
+<g class="aps-node" data-info="anal" style="cursor:pointer">
+<rect x="476" y="90" width="110" height="90" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="531" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#6d28d9">вывод</text>
+<text x="531" y="154" text-anchor="middle" font-size="12" fill="#64748b">печать</text>
+</g>
+<g class="aps-node is-on" data-info="diff" style="cursor:pointer">
+<text x="320" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">Чарльз Бэббидж · две машины</text>
+</g>
+<g class="aps-node" data-info="ada" style="cursor:pointer">
+<text x="200" y="250" text-anchor="middle" font-size="14" fill="#6d28d9">Ада Лавлейс</text>
+</g>
+<g class="aps-node" data-info="fail" style="cursor:pointer">
+<text x="440" y="250" text-anchor="middle" font-size="14" fill="#b91c1c">не отладил</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsBabPanel">
+<h3>Разностная</h3>
+<p>Чарльз Бэббидж (1792–1871), профессор Кембриджа. Разностная машина считала таблицы для навигации одним алгоритмом.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-rel-interactive is-picking">
+<h2>Реле</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Конец 30-х — автоматические счётные машины. Жмите имя</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="zuse"><strong>Зус</strong><span>Германия</span></button>
+<button type="button" class="app-purpose-card" data-info="ata"><strong>Атанасов</strong><span>Айова</span></button>
+<button type="button" class="app-purpose-card" data-info="stib"><strong>Стиббиц</strong><span>Bell Labs</span></button>
+<button type="button" class="app-purpose-card" data-info="aik"><strong>Айкен</strong><span>Гарвард</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsRelLive">Конрад Зус — несколько машин на электромагнитных реле</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Реле">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="zuse" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Конрад Зус</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">реле · Берлин 1944</text>
+</g>
+<g class="aps-node" data-info="ata" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#166534">Атанасов</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">двоичная · конденсаторы</text>
+</g>
+<g class="aps-node" data-info="stib" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="17" font-weight="800" fill="#9a3412">Стиббиц</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">работала · Дартмут 1940</text>
+</g>
+<g class="aps-node" data-info="aik" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="17" font-weight="800" fill="#6d28d9">Айкен</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">реле вместо зубчатых колёс</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsRelPanel">
+<h3>Зус</h3>
+<p>В конце 30-х немецкий студент Конрад Зус построил несколько машин на электромагнитных реле.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-g1-interactive is-picking">
+<h2>Первое поколение</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Лампы, 1945–1955. Война как стимул. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="gen"><strong>Лампы</strong><span>1945–1955</span></button>
+<button type="button" class="app-purpose-card" data-info="enigma"><strong>ENIGMA</strong><span>код</span></button>
+<button type="button" class="app-purpose-card" data-info="col"><strong>COLOSSUS</strong><span>1943</span></button>
+<button type="button" class="app-purpose-card" data-info="tab"><strong>Таблицы</strong><span>артиллерия</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsG1Live">первое поколение — электронные лампы, 1945–1955</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Первое поколение">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="gen" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">1945–1955</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">электронные лампы</text>
+</g>
+<g class="aps-node" data-info="enigma" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="472" y="92" text-anchor="middle" font-size="20" font-weight="800" fill="#9a3412">ENIGMA</text>
+</g>
+<g class="aps-node" data-info="col" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="18" font-weight="800" fill="#166534">COLOSSUS</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">первый электронный цифровой</text>
+</g>
+<g class="aps-node" data-info="tab" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">таблицы для армии</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">США · артиллерия</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsG1Panel">
+<h3>Лампы</h3>
+<p>Первое поколение — электронные лампы, 1945–1955. Стимул — Вторая мировая война.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-eniac-interactive is-picking">
+<h2>ENIAC</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Первая большая электронная машина США. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="who"><strong>Кто</strong><span>Моушли · Экерт</span></button>
+<button type="button" class="app-purpose-card" data-info="iron"><strong>Железо</strong><span>18 000 ламп</span></button>
+<button type="button" class="app-purpose-card" data-info="how"><strong>Счёт</strong><span>20 регистров</span></button>
+<button type="button" class="app-purpose-card" data-info="late"><strong>1946</strong><span>уже не нужна</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsEniacLive">Моушли и Экерт · заявка армии в 1943 · машина ENIAC</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="ENIAC">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="who" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">ENIAC</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">Моушли · Экерт · 1943</text>
+</g>
+<g class="aps-node" data-info="iron" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">18 000 ламп · 30 тонн</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">1500 реле · 140 кВт</text>
+</g>
+<g class="aps-node" data-info="how" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">20 регистров</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">6000 переключателей</text>
+</g>
+<g class="aps-node" data-info="late" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">1946</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">для исходных целей уже не нужна</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsEniacPanel">
+<h3>Кто</h3>
+<p>Джон Моушли со студентом Экертом. Заявку армии удовлетворили в 1943. ENIAC — электронный цифровой интегратор и калькулятор.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-after-interactive is-picking">
+<h2>После ENIAC</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Школа, EDSAC, EDVAC. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="sch"><strong>Школа</strong><span>рассказали</span></button>
+<button type="button" class="app-purpose-card" data-info="edsac"><strong>EDSAC</strong><span>1949</span></button>
+<button type="button" class="app-purpose-card" data-info="edvac"><strong>EDVAC</strong><span>Unisys</span></button>
+<button type="button" class="app-purpose-card" data-info="pat"><strong>Патент</strong><span>не вышел</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsAfterLive">после войны Моушли и Экерт открыли школу — оттуда пошли большие ЭВМ</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="После ENIAC">
+<defs><marker id="apsAfArr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#64748b"/></marker></defs>
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="sch" style="cursor:pointer">
+<rect x="20" y="70" width="140" height="140" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="90" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">школа</text>
+</g>
+<path d="M160 140 H196" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#apsAfArr)"/>
+<g class="aps-node" data-info="edsac" style="cursor:pointer">
+<rect x="198" y="70" width="140" height="140" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="268" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">EDSAC</text>
+<text x="268" y="160" text-anchor="middle" font-size="13" fill="#64748b">1949 · Кембридж</text>
+</g>
+<path d="M338 140 H374" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#apsAfArr)"/>
+<g class="aps-node" data-info="edvac" style="cursor:pointer">
+<rect x="376" y="70" width="120" height="140" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="436" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">EDVAC</text>
+<text x="436" y="160" text-anchor="middle" font-size="13" fill="#64748b">Unisys</text>
+</g>
+<path d="M496 140 H532" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#apsAfArr)"/>
+<g class="aps-node" data-info="pat" style="cursor:pointer">
+<rect x="534" y="70" width="90" height="140" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="579" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">патент</text>
+<text x="579" y="158" text-anchor="middle" font-size="12" fill="#64748b">нет</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsAfterPanel">
+<h3>Школа</h3>
+<p>Война кончилась — Моушли и Экерту позволили открыть школу. Там зародился интерес к большим цифровым компьютерам.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-vn-interactive is-picking">
+<h2>Фон Нейман</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Программа в памяти. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="ias"><strong>IAS</strong><span>Принстон</span></button>
+<button type="button" class="app-purpose-card" data-info="prog"><strong>В памяти</strong><span>вместе с данными</span></button>
+<button type="button" class="app-purpose-card" data-info="bin"><strong>Двоичная</strong><span>не десять ламп</span></button>
+<button type="button" class="app-purpose-card" data-info="now"><strong>Основа</strong><span>до сих пор</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsVnLive">фон Нейман в Принстоне строит IAS — свою версию EDVAC</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Фон Нейман">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="ias" style="cursor:pointer">
+<rect x="24" y="40" width="280" height="200" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="164" y="120" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">IAS</text>
+<text x="164" y="156" text-anchor="middle" font-size="14" fill="#64748b">память с прямой адресацией</text>
+</g>
+<g class="aps-node" data-info="prog" style="cursor:pointer">
+<rect x="328" y="40" width="288" height="60" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">программа + данные в памяти</text>
+</g>
+<g class="aps-node" data-info="bin" style="cursor:pointer">
+<rect x="328" y="114" width="288" height="54" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="472" y="148" text-anchor="middle" font-size="15" font-weight="800" fill="#9a3412">параллельная двоичная</text>
+</g>
+<g class="aps-node" data-info="now" style="cursor:pointer">
+<rect x="328" y="182" width="288" height="58" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="218" text-anchor="middle" font-size="15" font-weight="800" fill="#6d28d9">основа современных ЭВМ</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsVnPanel">
+<h3>IAS</h3>
+<p>Участник ENIAC Джон фон Нейман поехал в Принстон строить IAS — свою версию EDVAC (память с прямой адресацией).</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-vfive-interactive is-picking">
+<h2>Архитектура фон Неймана</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Пять частей и слово памяти. Жмите блок</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="mem"><strong>Память</strong><span>4096 × 40</span></button>
+<button type="button" class="app-purpose-card" data-info="alu"><strong>АЛУ</strong><span>аккумулятор</span></button>
+<button type="button" class="app-purpose-card" data-info="cu"><strong>Управление</strong><span>блок</span></button>
+<button type="button" class="app-purpose-card" data-info="cpu"><strong>ЦП</strong><span>мозговой центр</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsVfiveLive">память: 4096 слов по 40 бит</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Схема фон Неймана">
+<defs>
+<marker id="apsVnArr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#334155"/></marker>
+<marker id="apsVnArr2" markerWidth="7" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M7 0 L0 3 L7 6 Z" fill="#334155"/></marker>
+</defs>
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="mem" style="cursor:pointer">
+<rect x="170" y="16" width="220" height="52" rx="6" fill="#eff6ff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="280" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">Память</text>
+</g>
+<path d="M220 68 V108" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#apsVnArr2)" marker-end="url(#apsVnArr)"/>
+<path d="M340 68 V108" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#apsVnArr2)" marker-end="url(#apsVnArr)"/>
+<g class="aps-node" data-info="cu" style="cursor:pointer">
+<rect x="40" y="110" width="200" height="120" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="140" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Блок</text>
+<text x="140" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">управления</text>
+</g>
+<path d="M240 170 H300" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#apsVnArr)"/>
+<g class="aps-node" data-info="alu" style="cursor:pointer">
+<rect x="300" y="110" width="200" height="120" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="400" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Арифметико-</text>
+<text x="400" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">логическое</text>
+<text x="400" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">устройство</text>
+<rect x="348" y="192" width="104" height="28" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="400" y="212" text-anchor="middle" font-size="11" fill="#334155">Аккумулятор</text>
+</g>
+<g class="aps-node" data-info="cpu" style="cursor:pointer">
+<rect x="530" y="92" width="90" height="44" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="575" y="120" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Ввод</text>
+<rect x="530" y="196" width="90" height="44" rx="6" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="575" y="224" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Вывод</text>
+</g>
+<path d="M530 114 L500 140" fill="none" stroke="#334155" stroke-width="1.5"/>
+<path d="M500 200 L530 218" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#apsVnArr)"/>
+<text x="320" y="262" text-anchor="middle" font-size="13" fill="#64748b">рис. 1.4 · пять частей · ввод-вывод с АЛУ</text>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsVfivePanel">
+<h3>Память</h3>
+<p>Пять частей: память, АЛУ, управление, ввод и вывод. Память — 4096 слов по 40 бит.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-g2-interactive is-picking">
+<h2>Второе поколение</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Транзисторы, 1955–1965. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="gen"><strong>Транзистор</strong><span>Нобель 1956</span></button>
+<button type="button" class="app-purpose-card" data-info="tx"><strong>TX-0</strong><span>МТИ</span></button>
+<button type="button" class="app-purpose-card" data-info="dec"><strong>DEC</strong><span>1957</span></button>
+<button type="button" class="app-purpose-card" data-info="wat"><strong>Уотсон</strong><span>4 или 5 штук</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsG2Live">второе поколение — транзисторы, 1955–1965</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Второе поколение">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="gen" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">1955–1965</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">Бардин · Браттейн · Шокли</text>
+</g>
+<g class="aps-node" data-info="tx" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#166534">TX-0</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">МТИ · 16 бит · тест для TX-2</text>
+</g>
+<g class="aps-node" data-info="dec" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="18" font-weight="800" fill="#9a3412">DEC</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">Ольсен · 1957</text>
+</g>
+<g class="aps-node" data-info="wat" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">рынок — 4 или 5 штук</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">Уотсон · IBM</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsG2Panel">
+<h3>Транзистор</h3>
+<p>Второе поколение — транзисторы, 1955–1965. Изобрели в Bell Labs Бардин, Браттейн и Шокли. Нобель по физике — 1956.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-pdp-interactive is-picking">
+<h2>PDP-1</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Дешевле 7090 — и появилась промышленность. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="y"><strong>1961</strong><span>машина</span></button>
+<button type="button" class="app-purpose-card" data-info="spd"><strong>Счёт</strong><span>200 000 / с</span></button>
+<button type="button" class="app-purpose-card" data-info="price"><strong>Цена</strong><span>120 000 $</span></button>
+<button type="button" class="app-purpose-card" data-info="game"><strong>Игра</strong><span>первая в мире</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsPdpLive">PDP-1 вышла в 1961: 4096 слов по 18 бит</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="PDP-1">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="y" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="20" font-weight="800" fill="#1e3a8a">PDP-1 · 1961</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">4096 слов по 18 бит</text>
+</g>
+<g class="aps-node" data-info="spd" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">200 000 команд/с</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">вдвое медленнее 7090</text>
+</g>
+<g class="aps-node" data-info="price" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="18" font-weight="800" fill="#166534">120 000 $</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">7090 стоила миллионы</text>
+</g>
+<g class="aps-node" data-info="game" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">Космическая война</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">МТИ · 512 × 512</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsPdpPanel">
+<h3>1961</h3>
+<p>PDP-1 появилась в 1961. 4096 слов по 18 бит. DEC продала десятки машин — так появилась компьютерная промышленность.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-pdp8-interactive is-picking">
+<h2>PDP-8</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Шина omnibus. Жмите блок</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="bit"><strong>12 разрядов</strong><span>16 000 $</span></button>
+<button type="button" class="app-purpose-card" data-info="bus"><strong>Шина</strong><span>omnibus</span></button>
+<button type="button" class="app-purpose-card" data-info="vs"><strong>Не IAS</strong><span>малые ЭВМ</span></button>
+<button type="button" class="app-purpose-card" data-info="mkt"><strong>50 000</strong><span>мини-компьютеры</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsPdp8Live">PDP-8 — 12-разрядный, 16 000 долларов, дешевле PDP-1</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Шина PDP-8">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="bit" style="cursor:pointer">
+<rect x="18" y="36" width="112" height="78" rx="4" fill="#eff6ff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="74" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Центральный</text>
+<text x="74" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">процессор</text>
+<line x1="74" y1="114" x2="74" y2="186" stroke="#0f172a" stroke-width="2"/>
+</g>
+<g class="aps-node" data-info="bus" style="cursor:pointer">
+<rect x="142" y="36" width="100" height="78" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="192" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Память</text>
+<line x1="192" y1="114" x2="192" y2="186" stroke="#0f172a" stroke-width="2"/>
+</g>
+<g class="aps-node" data-info="vs" style="cursor:pointer">
+<rect x="254" y="36" width="100" height="78" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="304" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Консоль</text>
+<line x1="304" y1="114" x2="304" y2="186" stroke="#0f172a" stroke-width="2"/>
+</g>
+<g class="aps-node" data-info="mkt" style="cursor:pointer">
+<rect x="366" y="28" width="118" height="94" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="425" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Устройство</text>
+<text x="425" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">считывания</text>
+<text x="425" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">перфоленты</text>
+<line x1="425" y1="122" x2="425" y2="186" stroke="#0f172a" stroke-width="2"/>
+</g>
+<g class="aps-node" data-info="vs" style="cursor:pointer">
+<rect x="496" y="28" width="126" height="94" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="559" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Другие</text>
+<text x="559" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">устройства</text>
+<text x="559" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">ввода-вывода</text>
+<line x1="559" y1="122" x2="559" y2="186" stroke="#0f172a" stroke-width="2"/>
+</g>
+<g class="aps-node" data-info="bus" style="cursor:pointer">
+<line x1="40" y1="186" x2="580" y2="186" stroke="#0f172a" stroke-width="4"/>
+<text x="320" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Шина Omnibus</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsPdp8Panel">
+<h3>12 разрядов</h3>
+<p>Через несколько лет DEC сделала PDP-8 — 12-разрядный компьютер. Стоил 16 000 долларов, гораздо дешевле PDP-1.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-ibm-interactive is-picking">
+<h2>IBM 7090 и 1401</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Наука и коммерция — две разные машины. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="sci"><strong>7090</strong><span>наука</span></button>
+<button type="button" class="app-purpose-card" data-info="com"><strong>1401</strong><span>учёт</span></button>
+<button type="button" class="app-purpose-card" data-info="arch"><strong>Без регистров</strong><span>байты</span></button>
+<button type="button" class="app-purpose-card" data-info="move"><strong>MOVE</strong><span>конец слова</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsIbmLive">7090 / 7094 — последние машины типа ENIAC, лидеры научных расчётов</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="IBM 7090 и 1401">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="sci" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">7090 · 7094</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">2 мкс · 32 536 × 36 бит</text>
+</g>
+<g class="aps-node" data-info="com" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#166534">1401</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">ленты · перфокарты · печать</text>
+</g>
+<g class="aps-node" data-info="arch" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">нет регистров</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">4000 → 16 000 байт</text>
+</g>
+<g class="aps-node" data-info="move" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">MOVE</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">пока бит конца слова ≠ 1</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsIbmPanel">
+<h3>7090</h3>
+<p>IBM сделала транзисторную 709 — это 7090, потом 7094. Цикл 2 мкс, память 32 536 слов по 36 бит. Последние машины типа ENIAC, лидеры научных расчётов 60-х.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-cdc-interactive is-picking">
+<h2>CDC 6600</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Параллелизм и суперкомпьютеры. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="fast"><strong>6600</strong><span>на порядок</span></button>
+<button type="button" class="app-purpose-card" data-info="par"><strong>Параллель</strong><span>10 команд</span></button>
+<button type="button" class="app-purpose-card" data-info="split"><strong>Внутри</strong><span>малые ЭВМ</span></button>
+<button type="button" class="app-purpose-card" data-info="cray"><strong>Крей</strong><span>суперкомпьютеры</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsCdcLive">CDC 6600, 1964 — почти на порядок быстрее 7094</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="CDC 6600">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="fast" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">CDC 6600</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">1964 · быстрее 7094</text>
+</g>
+<g class="aps-node" data-info="par" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">+ × ÷ сразу</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">до 10 команд одновременно</text>
+</g>
+<g class="aps-node" data-info="split" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">ЦП только считает</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">ввод-вывод — малые машины</text>
+</g>
+<g class="aps-node" data-info="cray" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">Сеймур Крей</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">6600 · 7600 · Cray-1</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsCdcPanel">
+<h3>6600</h3>
+<p>В 1964 неизвестная CDC выпустила 6600: почти на порядок быстрее 7094 и всех машин того времени.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-g3-interactive is-picking">
+<h2>Третье поколение</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Интегральные схемы, 1965–1980. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="ic"><strong>ИС</strong><span>1958</span></button>
+<button type="button" class="app-purpose-card" data-info="prob"><strong>Проблема</strong><span>7094 ≠ 1401</span></button>
+<button type="button" class="app-purpose-card" data-info="fam"><strong>360</strong><span>семейство</span></button>
+<button type="button" class="app-purpose-card" data-info="swap"><strong>Замена</strong><span>30 и 75</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsG3Live">третье поколение — интегральные схемы, 1965–1980</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Третье поколение">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="ic" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">1965–1980</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">Килби · Нойс · 1958</text>
+</g>
+<g class="aps-node" data-info="prob" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">7094 и 1401</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">несовместимы</text>
+</g>
+<g class="aps-node" data-info="fam" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="18" font-weight="800" fill="#166534">System/360</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">один ассемблер · разная мощность</text>
+</g>
+<g class="aps-node" data-info="swap" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">1401 → модель 30</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">7094 → модель 75</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsG3Panel">
+<h3>ИС</h3>
+<p>Третье поколение — интегральные схемы, 1965–1980. Кремниевую ИС в 1958 изобрели Джек Килби и Роберт Нойс: десятки транзисторов на одной микросхеме.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-360-interactive is-picking">
+<h2>System/360</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Первые модели семейства. Жмите номер</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="m30"><strong>30</strong><span>× 1</span></button>
+<button type="button" class="app-purpose-card" data-info="m40"><strong>40</strong><span>× 3,5</span></button>
+<button type="button" class="app-purpose-card" data-info="m50"><strong>50</strong><span>× 10</span></button>
+<button type="button" class="app-purpose-card" data-info="m65"><strong>65</strong><span>× 21</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="aps360Live">модель 30: цикл 1000 нс, память 65 536 байт</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="IBM 360 модели">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="m30" style="cursor:pointer">
+<rect x="16" y="36" width="145" height="210" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="88" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">30</text>
+<text x="88" y="120" text-anchor="middle" font-size="14" fill="#334155">× 1</text>
+<text x="88" y="150" text-anchor="middle" font-size="13" fill="#64748b">1000 нс</text>
+<text x="88" y="176" text-anchor="middle" font-size="13" fill="#64748b">65 536 байт</text>
+<text x="88" y="202" text-anchor="middle" font-size="13" fill="#64748b">1 байт / цикл</text>
+<text x="88" y="226" text-anchor="middle" font-size="13" fill="#64748b">3 канала</text>
+</g>
+<g class="aps-node" data-info="m40" style="cursor:pointer">
+<rect x="171" y="36" width="145" height="210" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="243" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#166534">40</text>
+<text x="243" y="120" text-anchor="middle" font-size="14" fill="#334155">× 3,5</text>
+<text x="243" y="150" text-anchor="middle" font-size="13" fill="#64748b">625 нс</text>
+<text x="243" y="176" text-anchor="middle" font-size="13" fill="#64748b">262 144 байт</text>
+<text x="243" y="202" text-anchor="middle" font-size="13" fill="#64748b">2 байта / цикл</text>
+<text x="243" y="226" text-anchor="middle" font-size="13" fill="#64748b">3 канала</text>
+</g>
+<g class="aps-node" data-info="m50" style="cursor:pointer">
+<rect x="326" y="36" width="145" height="210" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="398" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#9a3412">50</text>
+<text x="398" y="120" text-anchor="middle" font-size="14" fill="#334155">× 10</text>
+<text x="398" y="150" text-anchor="middle" font-size="13" fill="#64748b">500 нс</text>
+<text x="398" y="176" text-anchor="middle" font-size="13" fill="#64748b">262 144 байт</text>
+<text x="398" y="202" text-anchor="middle" font-size="13" fill="#64748b">4 байта / цикл</text>
+<text x="398" y="226" text-anchor="middle" font-size="13" fill="#64748b">4 канала</text>
+</g>
+<g class="aps-node" data-info="m65" style="cursor:pointer">
+<rect x="481" y="36" width="143" height="210" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="552" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#6d28d9">65</text>
+<text x="552" y="120" text-anchor="middle" font-size="14" fill="#334155">× 21</text>
+<text x="552" y="150" text-anchor="middle" font-size="13" fill="#64748b">250 нс</text>
+<text x="552" y="176" text-anchor="middle" font-size="13" fill="#64748b">524 288 байт</text>
+<text x="552" y="202" text-anchor="middle" font-size="13" fill="#64748b">16 байт / цикл</text>
+<text x="552" y="226" text-anchor="middle" font-size="13" fill="#64748b">6 каналов</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="aps360Panel">
+<h3>30</h3>
+<p>Модель 30: относительная производительность 1. Цикл 1000 нс, память 65 536 байт, 1 байт за цикл, 3 канала данных.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-360b-interactive is-picking">
+<h2>Нововведения 360</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Многозадачность, эмуляция, адреса. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="mt"><strong>Многозадачность</strong><span>пока ждёт ввод</span></button>
+<button type="button" class="app-purpose-card" data-info="emu"><strong>Эмуляция</strong><span>микропрограммы</span></button>
+<button type="button" class="app-purpose-card" data-info="mix"><strong>Двоичная</strong><span>и десятичная</span></button>
+<button type="button" class="app-purpose-card" data-info="pdp11"><strong>PDP-11</strong><span>16 разрядов</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="aps360bLive">несколько программ в памяти: пока одна ждёт ввод-вывод, другая считает</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Нововведения 360">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="mt" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">несколько программ в памяти</text>
+</g>
+<g class="aps-node" data-info="emu" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">эмуляция 1401 и 7094</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">три микропрограммы</text>
+</g>
+<g class="aps-node" data-info="mix" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">16 регистров × 32 бит</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">память байтами · 2²⁴ = 16 Мбайт</text>
+</g>
+<g class="aps-node" data-info="pdp11" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">PDP-11</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">16-разрядный наследник PDP-8</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="aps360bPanel">
+<h3>Многозадачность</h3>
+<p>В памяти сразу несколько программ. Пока одна ждёт ввод-вывод, другая исполняется — процессор не простаивает.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-g4-interactive is-picking">
+<h2>Четвёртое поколение</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">СБИС и персональные компьютеры. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="vlsi"><strong>СБИС</strong><span>1980–?</span></button>
+<button type="button" class="app-purpose-card" data-info="pc"><strong>Персональные</strong><span>не только фирмам</span></button>
+<button type="button" class="app-purpose-card" data-info="kit"><strong>Набор</strong><span>Intel 8080</span></button>
+<button type="button" class="app-purpose-card" data-info="os"><strong>CP/M · Apple</strong><span>Кидалл · Джобс</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsG4Live">четвёртое поколение — сверхбольшие интегральные схемы, 1980–?</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Четвёртое поколение">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="vlsi" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">СБИС · 1980–?</text>
+<text x="164" y="104" text-anchor="middle" font-size="13" fill="#64748b">тысячи → миллионы транзисторов</text>
+</g>
+<g class="aps-node" data-info="pc" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">персональные</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">уже не только вычислительный центр</text>
+</g>
+<g class="aps-node" data-info="kit" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">набор · Intel 8080</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">собрать и написать ПО самому</text>
+</g>
+<g class="aps-node" data-info="os" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">CP/M · Apple</text>
+<text x="472" y="220" text-anchor="middle" font-size="13" fill="#64748b">Кидалл · Джобс · Возняк</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsG4Panel">
+<h3>СБИС</h3>
+<p>Четвёртое поколение — сверхбольшие интегральные схемы (1980–?). На одной плате сначала десятки тысяч, потом сотни тысяч и миллионы транзисторов.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-cpu-interactive is-picking">
+<h2>Центральный процессор</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Мозг машины и шина. Жмите блок</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="cpu"><strong>ЦП</strong><span>мозг</span></button>
+<button type="button" class="app-purpose-card" data-info="run"><strong>Команды</strong><span>одна за другой</span></button>
+<button type="button" class="app-purpose-card" data-info="bus"><strong>Шина</strong><span>адреса · данные</span></button>
+<button type="button" class="app-purpose-card" data-info="io"><strong>Внешняя</strong><span>и внутренняя</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsCpuLive">центральный процессор — мозг компьютера</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Схема с одним ЦП">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="cpu" style="cursor:pointer">
+<rect x="16" y="16" width="196" height="196" rx="4" fill="#eff6ff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="114" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Центральный процессор</text>
+<rect x="32" y="48" width="164" height="40" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="114" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Блок управления</text>
+<rect x="32" y="96" width="164" height="48" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="114" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Арифметико-</text>
+<text x="114" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">логическое устройство</text>
+<rect x="32" y="152" width="164" height="48" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="114" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Регистры</text>
+<rect x="52" y="176" width="28" height="16" fill="#fff" stroke="#0f172a"/>
+<rect x="86" y="176" width="28" height="16" fill="#fff" stroke="#0f172a"/>
+<rect x="120" y="176" width="28" height="16" fill="#fff" stroke="#0f172a"/>
+<text x="158" y="188" font-size="14" fill="#0f172a">…</text>
+</g>
+<g class="aps-node" data-info="run" style="cursor:pointer">
+<rect x="236" y="88" width="112" height="72" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="292" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Основная</text>
+<text x="292" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">память</text>
+</g>
+<text x="496" y="36" text-anchor="middle" font-size="12" fill="#334155">Устройства ввода-вывода</text>
+<path d="M400 44 H592" fill="none" stroke="#64748b" stroke-width="1"/>
+<g class="aps-node" data-info="io" style="cursor:pointer">
+<rect x="392" y="56" width="100" height="72" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="442" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Диск</text>
+<rect x="508" y="56" width="100" height="72" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="558" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Принтер</text>
+</g>
+<g class="aps-node" data-info="bus" style="cursor:pointer">
+<line x1="114" y1="212" x2="114" y2="236" stroke="#0f172a" stroke-width="2"/>
+<line x1="292" y1="160" x2="292" y2="236" stroke="#0f172a" stroke-width="2"/>
+<line x1="442" y1="128" x2="442" y2="236" stroke="#0f172a" stroke-width="2"/>
+<line x1="558" y1="128" x2="558" y2="236" stroke="#0f172a" stroke-width="2"/>
+<line x1="40" y1="236" x2="560" y2="236" stroke="#0f172a" stroke-width="3"/>
+<text x="598" y="241" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Шина</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsCpuPanel">
+<h3>ЦП</h3>
+<p>Центральный процессор — мозг компьютера. Его задача — выполнять программы, которые лежат в основной памяти.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-reg-interactive is-picking">
+<h2>Регистры</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Из чего состоит процессор. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="cu"><strong>Управление</strong><span>тип команды</span></button>
+<button type="button" class="app-purpose-card" data-info="alu"><strong>АЛУ</strong><span>+ и И</span></button>
+<button type="button" class="app-purpose-card" data-info="reg"><strong>Регистры</strong><span>быстрая память</span></button>
+<button type="button" class="app-purpose-card" data-info="pc"><strong>Счётчик</strong><span>и регистр команд</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsRegLive">блок управления вызывает команды из памяти и определяет их тип</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Части процессора">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="cu" style="cursor:pointer">
+<rect x="24" y="36" width="280" height="96" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="164" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">блок управления</text>
+</g>
+<g class="aps-node" data-info="alu" style="cursor:pointer">
+<rect x="328" y="36" width="288" height="96" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="472" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">АЛУ</text>
+<text x="472" y="104" text-anchor="middle" font-size="13" fill="#64748b">сложение · логическое И</text>
+</g>
+<g class="aps-node" data-info="reg" style="cursor:pointer">
+<rect x="24" y="152" width="280" height="96" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+<text x="164" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">регистры</text>
+<text x="164" y="220" text-anchor="middle" font-size="13" fill="#64748b">быстрая память внутри ЦП</text>
+</g>
+<g class="aps-node" data-info="pc" style="cursor:pointer">
+<rect x="328" y="152" width="288" height="96" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="472" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="#6d28d9">счётчик команд</text>
+<text x="472" y="210" text-anchor="middle" font-size="13" fill="#64748b">какая команда следующая</text>
+<text x="472" y="230" text-anchor="middle" font-size="13" fill="#64748b">регистр команд — текущая</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsRegPanel">
+<h3>Управление</h3>
+<p>Блок управления вызывает команды из памяти и определяет их тип.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-pipe-interactive is-picking">
+<h2>Конвейеры</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Упреждение: два шага подряд. Конвейер: больше шагов и сразу. Жмите</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="mem"><strong>Память</strong><span>препятствие</span></button>
+<button type="button" class="app-purpose-card" data-info="stretch"><strong>Stretch</strong><span>1959</span></button>
+<button type="button" class="app-purpose-card" data-info="two"><strong>Два шага</strong><span>выборка · выполнение</span></button>
+<button type="button" class="app-purpose-card" data-info="pipe"><strong>Конвейер</strong><span>ступени параллельно</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsPipeLive">главное препятствие скорости — загрузка команд из памяти</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Конвейер команд">
+<rect width="640" height="280" fill="#fff"/>
+<g class="em-ac-view is-on" data-view="mem">
+<rect x="70" y="50" width="500" height="170" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="320" y="120" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">команда нужна — иди в память</text>
+<text x="320" y="162" text-anchor="middle" font-size="16" fill="#475569">это и тормозит выполнение</text>
+</g>
+<g class="em-ac-view" data-view="stretch">
+<rect x="40" y="70" width="200" height="120" rx="10" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="140" y="125" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">память</text>
+<rect x="400" y="70" width="200" height="120" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="500" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">буфер упреждения</text>
+<text x="500" y="140" text-anchor="middle" font-size="13" fill="#64748b">набор регистров</text>
+<text x="500" y="164" text-anchor="middle" font-size="13" fill="#64748b">команда уже здесь</text>
+<polygon points="260,130 380,130 380,122 400,130 380,138 380,130" fill="#16a34a"/>
+<text x="320" y="230" text-anchor="middle" font-size="14" fill="#166534">берут из буфера — к памяти не ходят</text>
+</g>
+<g class="em-ac-view" data-view="two">
+<text x="320" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#9a3412">одна команда · два шага подряд</text>
+<rect x="40" y="70" width="240" height="120" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<text x="160" y="118" text-anchor="middle" font-size="18" font-weight="800" fill="#9a3412">1. выборка</text>
+<text x="160" y="150" text-anchor="middle" font-size="14" fill="#64748b">сначала</text>
+<polygon points="300,130 330,130 330,122 352,130 330,138 330,130" fill="#0f172a"/>
+<rect x="360" y="70" width="240" height="120" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="118" text-anchor="middle" font-size="18" font-weight="800" fill="#94a3b8">2. выполнение</text>
+<text x="480" y="150" text-anchor="middle" font-size="14" fill="#94a3b8">затем · не сейчас</text>
+<text x="320" y="230" text-anchor="middle" font-size="14" fill="#9a3412">пока идёт выборка, выполнение ждёт</text>
+<text x="320" y="254" text-anchor="middle" font-size="13" fill="#64748b">блоки не работают одновременно</text>
+</g>
+<g class="em-ac-view" data-view="pipe">
+<text x="320" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#6d28d9">больше двух шагов · каждый — свой блок · все сразу</text>
+<rect x="16" y="52" width="112" height="100" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="72" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">C1</text>
+<text x="72" y="100" text-anchor="middle" font-size="12" fill="#334155">выборка</text>
+<text x="72" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">команда 3</text>
+<polygon points="132,102 144,102 144,96 156,102 144,108 144,102" fill="#0f172a"/>
+<rect x="160" y="52" width="112" height="100" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+<text x="216" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">C2</text>
+<text x="216" y="100" text-anchor="middle" font-size="12" fill="#334155">декод.</text>
+<text x="216" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">команда 2</text>
+<polygon points="276,102 288,102 288,96 300,102 288,108 288,102" fill="#0f172a"/>
+<rect x="304" y="52" width="112" height="100" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="360" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">C3</text>
+<text x="360" y="100" text-anchor="middle" font-size="12" fill="#334155">операнды</text>
+<text x="360" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">команда 1</text>
+<polygon points="420,102 432,102 432,96 444,102 432,108 432,102" fill="#0f172a"/>
+<rect x="448" y="52" width="84" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#64748b">C4</text>
+<text x="490" y="100" text-anchor="middle" font-size="12" fill="#94a3b8">исполн.</text>
+<text x="490" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#94a3b8">пусто</text>
+<polygon points="536,102 548,102 548,96 560,102 548,108 548,102" fill="#0f172a"/>
+<rect x="564" y="52" width="60" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="594" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#64748b">C5</text>
+<text x="594" y="100" text-anchor="middle" font-size="12" fill="#94a3b8">запись</text>
+<text x="594" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#94a3b8">пусто</text>
+<text x="320" y="188" text-anchor="middle" font-size="15" font-weight="800" fill="#6d28d9">этот такт: три команды сразу, каждая на своём блоке</text>
+<text x="320" y="228" text-anchor="middle" font-size="14" fill="#64748b">не «сначала всё, потом всё» — блоки работают параллельно</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsPipePanel">
+<h3>Память</h3>
+<p>Уже много лет известно: главное препятствие высокой скорости выполнения команд — необходимость загружать их из памяти.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-stage-interactive">
+<h2>Пять ступеней</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Жмите «Такт»: команды едут вправо. Цифра — номер команды, не такта</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-cycle="1"><strong>Такт 1</strong><span>одна команда</span></button>
+<button type="button" class="app-purpose-card" data-cycle="2"><strong>Такт 2</strong><span>уже две</span></button>
+<button type="button" class="app-purpose-card" data-cycle="3"><strong>Такт 3</strong><span>трое сразу</span></button>
+<button type="button" class="app-purpose-card" data-cycle="5"><strong>Такт 5</strong><span>все пять</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsStageLive">такт 1 · в работе только команда 1 — её только что взяли из памяти</p></div>
+<div class="aps-pipe-controls">
+<button type="button" class="btn-nav" id="apsPipeReset">Сброс</button>
+<button type="button" class="btn-nav" id="apsPipeStep">Такт ▶</button>
+<button type="button" class="btn-nav" id="apsPipePlay">Пуск</button>
+</div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Пятиступенчатый конвейер">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node pipe-box" data-info="c1" data-stage="1" style="cursor:pointer">
+<rect id="pipeRect1" x="8" y="4" width="108" height="68" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="62" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">C1 · выборка</text>
+<rect id="pipeChipBg1" x="20" y="28" width="84" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<text id="pipeChipTx1" x="62" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">команда 1</text>
+</g>
+<polygon points="120,38 130,38 130,32 142,38 130,44 130,38" fill="#0f172a"/>
+<g class="aps-node pipe-box" data-info="c2" data-stage="2" style="cursor:pointer">
+<rect id="pipeRect2" x="146" y="4" width="108" height="68" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="200" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">C2 · декод.</text>
+<rect id="pipeChipBg2" x="158" y="28" width="84" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text id="pipeChipTx2" x="200" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#94a3b8">пусто</text>
+</g>
+<polygon points="258,38 268,38 268,32 280,38 268,44 268,38" fill="#0f172a"/>
+<g class="aps-node pipe-box" data-info="c3" data-stage="3" style="cursor:pointer">
+<rect id="pipeRect3" x="284" y="4" width="108" height="68" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="338" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">C3 · операнды</text>
+<rect id="pipeChipBg3" x="296" y="28" width="84" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text id="pipeChipTx3" x="338" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#94a3b8">пусто</text>
+</g>
+<polygon points="396,38 406,38 406,32 418,38 406,44 406,38" fill="#0f172a"/>
+<g class="aps-node pipe-box" data-info="c4" data-stage="4" style="cursor:pointer">
+<rect id="pipeRect4" x="422" y="4" width="100" height="68" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="472" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">C4 · исполн.</text>
+<rect id="pipeChipBg4" x="432" y="28" width="80" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text id="pipeChipTx4" x="472" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#94a3b8">пусто</text>
+</g>
+<polygon points="526,38 536,38 536,32 548,38 536,44 536,38" fill="#0f172a"/>
+<g class="aps-node pipe-box" data-info="c5" data-stage="5" style="cursor:pointer">
+<rect id="pipeRect5" x="552" y="4" width="80" height="68" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="592" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">C5 · запись</text>
+<rect id="pipeChipBg5" x="560" y="28" width="64" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text id="pipeChipTx5" x="592" y="51" text-anchor="middle" font-size="11" font-weight="800" fill="#94a3b8">пусто</text>
+</g>
+<rect id="pipeNowCol" x="70" y="92" width="32" height="26" fill="#fef08a" opacity="0.45"/>
+<g id="pipeGrid"></g>
+<g id="pipeAxis"></g>
+<text x="378" y="228" font-size="16" fill="#0f172a">…</text>
+<line x1="70" y1="250" x2="400" y2="250" stroke="#0f172a" stroke-width="1.4"/>
+<polygon points="400,250 388,244 388,256" fill="#0f172a"/>
+<text x="430" y="254" font-size="13" font-weight="800" fill="#0f172a">такты →</text>
+<text id="pipeCycleLab" x="530" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">такт 1 из 9</text>
+<text id="pipeOccLab" x="530" y="164" text-anchor="middle" font-size="12" fill="#334155">в работе команда 1</text>
+<text x="530" y="188" text-anchor="middle" font-size="11" fill="#64748b">цифра в клетке = команда</text>
+<text x="530" y="206" text-anchor="middle" font-size="11" fill="#64748b">столбец = такт</text>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsStagePanel">
+<h3>Такт 1</h3>
+<p>В конвейере пока одна команда.</p>
+<p><strong>C1</strong> — команда 1, выборка из памяти в буфер.</p>
+<p>C2–C5 пустые: команда 1 до них ещё не дошла.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-dual-interactive is-picking">
+<h2>Две цепочки</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Один C1, две одинаковые линии C2–C5. Жмите блок</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="c1"><strong>C1</strong><span>одна выборка</span></button>
+<button type="button" class="app-purpose-card" data-info="up"><strong>Верх</strong><span>C2–C5</span></button>
+<button type="button" class="app-purpose-card" data-info="dn"><strong>Низ</strong><span>ещё такие же</span></button>
+<button type="button" class="app-purpose-card" data-info="eq"><strong>Оборудование</strong><span>в ходе выполнения</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsDualLive">один блок выборки команд кормит обе цепочки</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Две цепочки после выборки">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node is-on" data-info="c1" style="cursor:pointer">
+<rect x="16" y="28" width="88" height="80" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="60" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">C1</text>
+<text x="60" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Блок выборки</text>
+<text x="60" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">команд</text>
+</g>
+<line x1="104" y1="68" x2="132" y2="68" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="132,68 122,62 122,74" fill="#0f172a"/>
+<path d="M60 108 V168 H132" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="132,168 122,162 122,174" fill="#0f172a"/>
+<g class="aps-node" data-info="up" style="cursor:pointer">
+<rect x="136" y="28" width="112" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="192" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C2</text>
+<text x="192" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">декодирование</text>
+<text x="192" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">команд</text>
+<line x1="248" y1="68" x2="268" y2="68" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="268,68 258,62 258,74" fill="#0f172a"/>
+<rect x="272" y="28" width="112" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="328" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C3</text>
+<text x="328" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">выборка</text>
+<text x="328" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">операндов</text>
+<line x1="384" y1="68" x2="404" y2="68" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="404,68 394,62 394,74" fill="#0f172a"/>
+<rect x="408" y="28" width="100" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="458" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C4</text>
+<text x="458" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">исполнение</text>
+<text x="458" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">команд</text>
+<line x1="508" y1="68" x2="528" y2="68" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="528,68 518,62 518,74" fill="#0f172a"/>
+<rect x="532" y="28" width="92" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="578" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C5</text>
+<text x="578" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">запись</text>
+<text x="578" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">в регистры</text>
+</g>
+<g class="aps-node" data-info="dn" style="cursor:pointer">
+<rect x="136" y="128" width="112" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="192" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C2</text>
+<text x="192" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">декодирование</text>
+<text x="192" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">команд</text>
+<line x1="248" y1="168" x2="268" y2="168" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="268,168 258,162 258,174" fill="#0f172a"/>
+<rect x="272" y="128" width="112" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="328" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C3</text>
+<text x="328" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">выборка</text>
+<text x="328" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">операндов</text>
+<line x1="384" y1="168" x2="404" y2="168" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="404,168 394,162 394,174" fill="#0f172a"/>
+<rect x="408" y="128" width="100" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="458" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C4</text>
+<text x="458" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">исполнение</text>
+<text x="458" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">команд</text>
+<line x1="508" y1="168" x2="528" y2="168" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="528,168 518,162 518,174" fill="#0f172a"/>
+<rect x="532" y="128" width="92" height="80" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="578" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C5</text>
+<text x="578" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">запись</text>
+<text x="578" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">в регистры</text>
+</g>
+<g class="aps-node" data-info="eq" style="cursor:pointer">
+<text x="320" y="244" text-anchor="middle" font-size="13" fill="#64748b">дополнительное оборудование — в ходе выполнения команд</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsDualPanel">
+<h3>C1</h3>
+<p>Блок выборки команд один. Он стоит в начале и отдаёт команды на обе цепочки.</p>
+</aside>
+</div>
+</section>
+
+<section class="slide slide-em-ac-interactive slide-aps-hist slide-aps-cores-interactive is-picking">
+<h2>Ядра</h2>
+<div class="slide-body asutp-interactive">
+<div class="asutp-main">
+<p class="asutp-hint">Кэш команд, диспетчеры, ядра, общая память. Жмите блок</p>
+<div class="app-purpose-grid em-fast-grid em-aps-cards">
+<button type="button" class="app-purpose-card active" data-info="cache"><strong>Кэш</strong><span>команд</span></button>
+<button type="button" class="app-purpose-card" data-info="disp"><strong>Диспетчеры</strong><span>два</span></button>
+<button type="button" class="app-purpose-card" data-info="core"><strong>Ядро</strong><span>FPU · ALU</span></button>
+<button type="button" class="app-purpose-card" data-info="mem"><strong>Память</strong><span>сеть · общая</span></button>
+</div>
+<div class="highlight-box highlight-box-compact"><p class="em-aps-live" id="apsCoresLive">сверху — кэш команд, от него два диспетчера</p></div>
+<div class="asutp-diagram-wrap">
+<svg class="em-svg em-aps-svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Кэш команд, ядра и общая память">
+<rect width="640" height="280" fill="#fff"/>
+<g class="aps-node" data-info="core" style="cursor:pointer">
+<rect x="8" y="88" width="168" height="108" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<rect x="16" y="96" width="72" height="22" rx="2" fill="#fff" stroke="#0f172a"/>
+<text x="52" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Операнд</text>
+<rect x="96" y="96" width="72" height="22" rx="2" fill="#fff" stroke="#0f172a"/>
+<text x="132" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Операнд</text>
+<rect x="16" y="126" width="96" height="36" rx="2" fill="#fff" stroke="#0f172a"/>
+<text x="64" y="142" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Блок операций</text>
+<text x="64" y="154" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">с плавающей точкой</text>
+<rect x="118" y="126" width="50" height="36" rx="2" fill="#fff" stroke="#0f172a"/>
+<text x="143" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">ALU</text>
+<rect x="16" y="168" width="152" height="20" rx="2" fill="#fff" stroke="#0f172a"/>
+<text x="92" y="182" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Регистр результата</text>
+<line x1="176" y1="142" x2="214" y2="118" stroke="#c2410c" stroke-width="1.2"/>
+</g>
+<g class="aps-node is-on" data-info="cache" style="cursor:pointer">
+<rect x="200" y="8" width="424" height="28" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="412" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Кэш команд</text>
+</g>
+<line x1="320" y1="36" x2="320" y2="44" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="504" y1="36" x2="504" y2="44" stroke="#0f172a" stroke-width="1.3"/>
+<g class="aps-node" data-info="disp" style="cursor:pointer">
+<rect x="200" y="44" width="200" height="26" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="300" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Диспетчер команд</text>
+<rect x="424" y="44" width="200" height="26" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="524" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Диспетчер команд</text>
+<line x1="300" y1="70" x2="300" y2="78" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="524" y1="70" x2="524" y2="78" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="200" y="78" width="424" height="24" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="412" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Массив регистров</text>
+<line x1="300" y1="102" x2="300" y2="110" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="524" y1="102" x2="524" y2="110" stroke="#0f172a" stroke-width="1.3"/>
+</g>
+<g class="aps-node" data-info="core" style="cursor:pointer">
+<rect x="200" y="110" width="200" height="108" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="424" y="110" width="200" height="108" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+<g fill="#fff" stroke="#0f172a" stroke-width="1">
+<rect x="208" y="116" width="88" height="11"/><rect x="304" y="116" width="88" height="11"/>
+<rect x="208" y="129" width="88" height="11"/><rect x="304" y="129" width="88" height="11"/>
+<rect x="208" y="142" width="88" height="11"/><rect x="304" y="142" width="88" height="11"/>
+<rect x="208" y="155" width="88" height="11"/><rect x="304" y="155" width="88" height="11"/>
+<rect x="208" y="168" width="88" height="11"/><rect x="304" y="168" width="88" height="11"/>
+<rect x="208" y="181" width="88" height="11"/><rect x="304" y="181" width="88" height="11"/>
+<rect x="208" y="194" width="88" height="11"/><rect x="304" y="194" width="88" height="11"/>
+<rect x="208" y="207" width="88" height="11"/><rect x="304" y="207" width="88" height="11"/>
+<rect x="432" y="116" width="88" height="11"/><rect x="528" y="116" width="88" height="11"/>
+<rect x="432" y="129" width="88" height="11"/><rect x="528" y="129" width="88" height="11"/>
+<rect x="432" y="142" width="88" height="11"/><rect x="528" y="142" width="88" height="11"/>
+<rect x="432" y="155" width="88" height="11"/><rect x="528" y="155" width="88" height="11"/>
+<rect x="432" y="168" width="88" height="11"/><rect x="528" y="168" width="88" height="11"/>
+<rect x="432" y="181" width="88" height="11"/><rect x="528" y="181" width="88" height="11"/>
+<rect x="432" y="194" width="88" height="11"/><rect x="528" y="194" width="88" height="11"/>
+<rect x="432" y="207" width="88" height="11"/><rect x="528" y="207" width="88" height="11"/>
+</g>
+<g font-size="8" font-weight="700" fill="#0f172a" text-anchor="middle">
+<text x="252" y="125">Ядро</text><text x="348" y="125">Ядро</text>
+<text x="252" y="138">Ядро</text><text x="348" y="138">Ядро</text>
+<text x="252" y="151">Ядро</text><text x="348" y="151">Ядро</text>
+<text x="252" y="164">Ядро</text><text x="348" y="164">Ядро</text>
+<text x="252" y="177">Ядро</text><text x="348" y="177">Ядро</text>
+<text x="252" y="190">Ядро</text><text x="348" y="190">Ядро</text>
+<text x="252" y="203">Ядро</text><text x="348" y="203">Ядро</text>
+<text x="252" y="216">Ядро</text><text x="348" y="216">Ядро</text>
+<text x="476" y="125">Ядро</text><text x="572" y="125">Ядро</text>
+<text x="476" y="138">Ядро</text><text x="572" y="138">Ядро</text>
+<text x="476" y="151">Ядро</text><text x="572" y="151">Ядро</text>
+<text x="476" y="164">Ядро</text><text x="572" y="164">Ядро</text>
+<text x="476" y="177">Ядро</text><text x="572" y="177">Ядро</text>
+<text x="476" y="190">Ядро</text><text x="572" y="190">Ядро</text>
+<text x="476" y="203">Ядро</text><text x="572" y="203">Ядро</text>
+<text x="476" y="216">Ядро</text><text x="572" y="216">Ядро</text>
+</g>
+</g>
+<g class="aps-node" data-info="mem" style="cursor:pointer">
+<line x1="300" y1="218" x2="300" y2="226" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="524" y1="218" x2="524" y2="226" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="200" y="226" width="424" height="22" rx="3" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="412" y="242" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Соединительная сеть</text>
+<line x1="300" y1="248" x2="300" y2="254" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="524" y1="248" x2="524" y2="254" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="200" y="254" width="424" height="22" rx="3" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="412" y="270" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Общая память</text>
+</g>
+</svg>
+</div>
+</div>
+<aside class="asutp-panel" id="apsCoresPanel">
+<h3>Кэш</h3>
+<p>Сверху схемы — кэш команд. От него стрелки к двум диспетчерам команд.</p>
+</aside>
+</div>
+</section>
+
 <section class="slide slide-em-ac-interactive slide-aps-kinds-interactive">
 <h2>Универсальные и специализированные</h2>
 <div class="slide-body asutp-interactive">
@@ -127,7 +1427,6 @@
 <text x="320" y="110" text-anchor="middle" font-size="24" font-weight="800" fill="#1e3a8a">универсальные ЭВМ</text>
 <text x="320" y="150" text-anchor="middle" font-size="17" fill="#475569">не создавались специально для АСУ</text>
 <text x="320" y="180" text-anchor="middle" font-size="16" fill="#64748b">но пригодны — в разной степени</text>
-<text x="320" y="250" text-anchor="middle" font-size="15" fill="#94a3b8">тема 5 рассматривает именно их применение в АСУ</text>
 </g>
 <g class="em-ac-view" data-view="spec">
 <rect width="640" height="280" fill="#fff"/>
@@ -287,7 +1586,7 @@
 
 <section class="slide slide-title"><span class="tag">Конец лекции 12</span>
 <h1>Продолжение следует</h1>
-<p>Тема 5 начата: универсальные ЭВМ в АСУ и критерии выбора.</p>
+<p>Тема 5: ЭВМ в АСУ, поколения ЭВМ, критерии выбора.</p>
 <p><a href="lecture-13.html" class="link-home">Лекция 13. Программируемые логические контроллеры →</a></p>
 <p><a href="lecture-11.html" class="link-home">← Лекция 11. АЦП и ЦАП</a></p>
 <p><a href="lecture-10.html" class="link-home">← Лекция 10. УПЭ и микропроцессорные регуляторы</a></p>
