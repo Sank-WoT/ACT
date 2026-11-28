@@ -234,6 +234,38 @@
 
     </div>
 
+    <p class="section-title research-section-title">Научная работа</p>
+    <div class="groups-panel" id="researchPanel">
+      <div class="groups-tabs" role="tablist" aria-label="Научная работа">
+        <button type="button" class="groups-tab active" role="tab" aria-selected="true" aria-controls="research-dataset" id="tab-dataset">Датасет</button>
+        <button type="button" class="groups-tab" role="tab" aria-selected="false" aria-controls="research-model" id="tab-model">Модель</button>
+      </div>
+      <div class="groups-panels">
+        <div class="groups-pane active" role="tabpanel" id="research-dataset" aria-labelledby="tab-dataset">
+          <a class="research-card" href="https://huggingface.co/datasets/Aleksandr95/laya-boundary-dataset" target="_blank" rel="noopener noreferrer">
+            <div class="lecture-card-head">
+              <span class="lecture-num">Hugging Face · датасет</span>
+            </div>
+            <h2>laya-boundary-dataset</h2>
+            <p class="meta">Aleksandr95/laya-boundary-dataset</p>
+            <p class="research-card-text">Окна событий UI электронной медкарты с разметкой границы микроцепочки. Обучающая выборка модели Laya_bound.</p>
+            <span class="btn-open">Открыть датасет →</span>
+          </a>
+        </div>
+        <div class="groups-pane" role="tabpanel" id="research-model" aria-labelledby="tab-model" hidden>
+          <a class="research-card" href="https://huggingface.co/Aleksandr95/Laya_bound" target="_blank" rel="noopener noreferrer">
+            <div class="lecture-card-head">
+              <span class="lecture-num">Hugging Face · модель</span>
+            </div>
+            <h2>Laya_bound</h2>
+            <p class="meta">Aleksandr95/Laya_bound</p>
+            <p class="research-card-text">Дообучение Laya для детекции границы микроцепочки в журнале UI электронной медкарты.</p>
+            <span class="btn-open">Открыть модель →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <p class="section-title groups-section-title">Учебные группы</p>
     <div class="groups-panel" id="groupsPanel">
       <div class="groups-tabs" role="tablist" aria-label="Группы">
@@ -460,6 +492,12 @@
       <li>Как работает демодулятор на реле?</li>
       <li>Что такое операционный усилитель, какой принцип его работы?</li>
       <li>Что такое оптрон?</li>
+      <li>Что такое АЦП и ЦАП, что они делают?</li>
+      <li>Как устроен ЦАП на весовых резисторах? Чем задаётся вес разряда и в чём недостаток этой схемы при большой разрядности?</li>
+      <li>Как устроена матрица R–2R ЦАП? Чем она выгоднее схемы с весовыми резисторами?</li>
+      <li>Что такое апертурное время и апертурная неопределённость?</li>
+      <li>Опишите принцип работы параллельного АЦП.</li>
+      <li>Почему после АЦП к сигналу нельзя сразу применять формулы непрерывного времени? Зачем вводят Z?</li>
     </ol>
 
     <footer class="footer">
@@ -468,22 +506,22 @@
   </div>
   <script>
     (function () {
-      const root = document.getElementById('groupsPanel');
-      if (!root) return;
-      const tabs = root.querySelectorAll('.groups-tab');
-      const panes = root.querySelectorAll('.groups-pane');
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const id = tab.getAttribute('aria-controls');
-          tabs.forEach((t) => {
-            const on = t === tab;
-            t.classList.toggle('active', on);
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          panes.forEach((pane) => {
-            const on = pane.id === id;
-            pane.classList.toggle('active', on);
-            pane.hidden = !on;
+      document.querySelectorAll('.groups-panel').forEach((root) => {
+        const tabs = root.querySelectorAll('.groups-tab');
+        const panes = root.querySelectorAll('.groups-pane');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const id = tab.getAttribute('aria-controls');
+            tabs.forEach((t) => {
+              const on = t === tab;
+              t.classList.toggle('active', on);
+              t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            panes.forEach((pane) => {
+              const on = pane.id === id;
+              pane.classList.toggle('active', on);
+              pane.hidden = !on;
+            });
           });
         });
       });
